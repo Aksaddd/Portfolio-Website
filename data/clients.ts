@@ -112,7 +112,8 @@ export const CLIENTS: Client[] = [
     industry: "Personal Care",
     location: "Jamaica, Queens",
     status: "live",
-    // TODO: add the real Vercel URL to restore the live preview and "Open site".
+    // Production deployment URL, from the repo's GitHub deployment record.
+    live: "https://majestic-barbershop-bksmvmivu-aksaddds-projects.vercel.app/",
     repo: "https://github.com/Aksaddd/majestic-barbershop",
     image: "/previews/majestic-barbershop.webp",
     video: "/previews/majestic-barbershop.mp4",
