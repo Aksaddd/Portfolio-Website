@@ -158,10 +158,10 @@ const MORE: MoreItem[] = [
   {
     name: "Quant-Review",
     blurb:
-      "AI tutor for quant-finance interviews: every problem from Zhou's guide, read word-for-word, then drilled with SM-2 spaced repetition and a Socratic tutor routed across Claude and Gemini.",
+      "AI tutor for quant-finance interviews, rebuilt as one Eureka-style course, QUANT 101: readings, drills, a mock exam and a mastery map over Zhou's guide, with SM-2 spaced repetition and a Socratic tutor routed across Claude and Gemini.",
     repo: "https://github.com/Aksaddd/Quant-Review",
     live: "https://quant-review.vercel.app/",
-    // Rendered locally from the repo.
+    // Rendered locally from the repo (night-sky landing, Dec 2026 redesign).
     image: "/previews/quant-review.webp",
     tags: ["Next.js", "Supabase", "Claude", "Gemini"],
   },
