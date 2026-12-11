@@ -129,10 +129,10 @@ export default function BeyondKeyboard({ onClose }: { onClose: () => void }) {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`text-xs tracking-wide rounded-full border px-3 py-1 transition-colors ${
+            className={`text-xs tracking-wide rounded-full px-3 py-1 transition-colors ${
               tab === t
-                ? "border-moss-500 bg-moss-800/70 text-ink"
-                : "border-moss-800/70 text-ink-muted hover:text-ink"
+                ? "flow-btn text-ink"
+                : "border border-moss-800/70 text-ink-muted hover:text-ink"
             }`}
           >
             {t === "training" ? "Training" : "Games"}

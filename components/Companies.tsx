@@ -110,7 +110,7 @@ function LearningCard() {
           href={EUREKA_LEARNING_URL}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 tracking-wide transition-colors"
+          className="flow-btn inline-flex items-center gap-2 rounded-full text-ink px-4 py-2 tracking-wide transition-colors"
         >
           <span>Visit Eureka Learning</span>
           <span aria-hidden>↗</span>
@@ -179,7 +179,7 @@ function BusinessCard() {
       <div className="mt-8 flex flex-wrap gap-4 text-sm">
         <a
           href="#clients"
-          className="inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 tracking-wide transition-colors"
+          className="flow-btn inline-flex items-center gap-2 rounded-full text-ink px-4 py-2 tracking-wide transition-colors"
         >
           <span>View Client Portfolio</span>
           <span aria-hidden>↓</span>

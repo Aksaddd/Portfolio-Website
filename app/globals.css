@@ -81,7 +81,7 @@ html { scroll-behavior: smooth; }
   image-rendering: crisp-edges;
 }
 
-/* "Learn more" on the founder card: a ribbon of green light flows around
+/* Buttons site-wide (.flow-btn): a ribbon of green light flows around
    the pill's border, and the arrow drifts forward, like a current. */
 @property --flow-angle {
   syntax: "<angle>";
@@ -102,6 +102,9 @@ html { scroll-behavior: smooth; }
       border-box;
   animation: flow-around 4.5s linear infinite;
 }
+/* Offset neighbours so a grid of buttons flows out of step. */
+.flow-btn:nth-of-type(3n + 2) { animation-delay: -1.5s; }
+.flow-btn:nth-of-type(3n) { animation-delay: -3s; }
 .flow-btn:hover,
 .flow-btn.is-open {
   animation-duration: 2.2s;

@@ -67,7 +67,7 @@ function Card({ c }: { c: Client }) {
             href={c.live}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 tracking-wide transition-colors"
+            className="flow-btn inline-flex items-center gap-2 rounded-full text-ink px-4 py-2 tracking-wide transition-colors"
           >
             <span>Open site</span>
             <span aria-hidden>↗</span>
