@@ -40,12 +40,15 @@ const GROUPS: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "AI & Learning Systems",
+    title: "AI, RAG & Documents",
     items: [
       "Anthropic Claude",
       "Google Gemini",
       "Multi-model routing",
-      "Vector search",
+      "RAG pipelines",
+      "Embeddings & vector search",
+      "Document parsing (PDF, Word, slides)",
+      "OCR",
       "SM-2 spaced repetition",
     ],
   },
@@ -54,6 +57,8 @@ const GROUPS: { title: string; items: string[] }[] = [
     items: [
       "Vercel",
       "Render",
+      "Docker",
+      "GPU cloud",
       "GitHub Pages",
       "Preview deploys per PR",
       "Custom domains & DNS",
