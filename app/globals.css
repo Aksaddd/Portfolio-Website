@@ -9,21 +9,21 @@
 }
 
 html {
-  background-color: #050a07;
+  background-color: #04170b;
 }
 
 /* Transparent on purpose: a body background paints over the fixed video
    backdrop (components/Backdrop.tsx). The page color comes from html. */
 html,
 body {
-  color: #e8efe9;
+  color: #e4efe6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(115, 146, 122, 0.35);
-  color: #e8efe9;
+  background-color: rgba(90,149,104, 0.35);
+  color: #e4efe6;
 }
 
 /* Subtle film-grain noise for that rainy/moody texture */

@@ -28,7 +28,7 @@ function Avatar({ m }: { m: TeamMember }) {
       className="h-20 w-20 rounded-full border border-moss-700/60 flex items-center justify-center font-serif text-2xl text-moss-200"
       style={{
         background:
-          "radial-gradient(80% 80% at 30% 20%, rgba(115,146,122,0.35) 0%, rgba(18,32,24,0.9) 70%)",
+          "radial-gradient(80% 80% at 30% 20%, rgba(90,149,104,0.35) 0%, rgba(11,42,23,0.9) 70%)",
       }}
     >
       {initials(m.name)}

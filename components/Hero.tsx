@@ -8,7 +8,7 @@ export default function Hero() {
       {/* Foreground copy */}
       <div
         className="relative z-10 px-6 md:px-10 max-w-5xl text-center"
-        style={{ textShadow: "0 2px 24px rgba(5,10,7,0.75)" }}
+        style={{ textShadow: "0 2px 24px rgba(4,23,11,0.75)" }}
       >
         <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-ink opacity-0 animate-rise [animation-delay:500ms]">
           Eureka <span className="italic text-moss-200">Portfolio</span>

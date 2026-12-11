@@ -233,7 +233,7 @@ export default function Preview({ live, image, video, title, tint, note, noEmbed
             style={{
               background:
                 tint ??
-                "radial-gradient(80% 60% at 30% 20%, rgba(115,146,122,0.35) 0%, rgba(18,32,24,0.8) 60%, rgba(5,10,7,1) 100%)",
+                "radial-gradient(80% 60% at 30% 20%, rgba(90,149,104,0.35) 0%, rgba(11,42,23,0.8) 60%, rgba(4,23,11,1) 100%)",
             }}
           >
             <div className="text-center px-6">
@@ -283,7 +283,7 @@ export default function Preview({ live, image, video, title, tint, note, noEmbed
           aria-hidden
           className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover/preview:opacity-0"
           style={{
-            background: "linear-gradient(180deg, rgba(5,10,7,0) 70%, rgba(5,10,7,0.35) 100%)",
+            background: "linear-gradient(180deg, rgba(4,23,11,0) 70%, rgba(4,23,11,0.35) 100%)",
           }}
         />
       </div>
