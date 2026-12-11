@@ -67,6 +67,16 @@ export const TESTIMONIALS: Testimonial[] = [
   // },
 ];
 
+/**
+ * Shown in the Testimonials section until real entries are added above:
+ * honest "coming soon" cards, never made-up quotes.
+ */
+export const PLACEHOLDER_SLOTS: { who: string; about: string; video?: boolean }[] = [
+  { who: "A business owner", about: "on what changed after launch", video: true },
+  { who: "An educator using Eureka", about: "on how students study now" },
+  { who: "A collaborator", about: "on how we work together" },
+];
+
 export const FEATURED_TESTIMONIALS = TESTIMONIALS.filter((t) => t.featured).slice(0, 5);
 
 /** The testimonial to quote on a client's card, if there is one. */

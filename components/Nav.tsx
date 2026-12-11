@@ -2,16 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-import { FEATURED_TESTIMONIALS } from "@/data/testimonials";
-
 const LINKS = [
   { href: "#about", label: "About" },
   { href: "#companies", label: "Companies" },
   { href: "#method", label: "Method" },
   { href: "#work", label: "Featured" },
   { href: "#clients", label: "Clients" },
-  // Only once there are testimonials to show (data/testimonials.ts).
-  ...(FEATURED_TESTIMONIALS.length > 0 ? [{ href: "#testimonials", label: "Testimonials" }] : []),
+  { href: "#testimonials", label: "Testimonials" },
   { href: "#team", label: "Team" },
   { href: "#contact", label: "Contact" },
 ];

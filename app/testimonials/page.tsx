@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Backdrop from "@/components/Backdrop";
 import TestimonialCard from "@/components/TestimonialCard";
-import { TESTIMONIALS } from "@/data/testimonials";
+import { PLACEHOLDER_SLOTS, TESTIMONIALS } from "@/data/testimonials";
+import { PlaceholderCard } from "@/components/Testimonials";
 
 export const metadata: Metadata = {
   title: "Testimonials · Aksad Hossain",
   description: "What clients, students and collaborators say about working with Eureka.",
 };
 
-/** Every testimonial in data/testimonials.ts. Not linked from the site until there are some. */
+/** Every testimonial in data/testimonials.ts; placeholder cards until there are some. */
 export default function TestimonialsPage() {
   return (
     <main className="relative">
@@ -29,7 +30,13 @@ export default function TestimonialsPage() {
           </h1>
 
           {TESTIMONIALS.length === 0 ? (
-            <p className="text-ink-muted">Testimonials are on their way.</p>
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+              {PLACEHOLDER_SLOTS.map((s) => (
+                <li key={s.who}>
+                  <PlaceholderCard {...s} />
+                </li>
+              ))}
+            </ul>
           ) : (
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {TESTIMONIALS.map((t) => (
