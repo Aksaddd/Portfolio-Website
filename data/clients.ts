@@ -138,8 +138,6 @@ export const CLIENTS: Client[] = [
     status: "live",
     // TODO: add the real Vercel URL to restore the live preview and "Open site".
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
-    // The hero video ENGP's own site uses (Pexels, free to use).
-    video: "https://videos.pexels.com/video-files/3195394/3195394-uhd_2560_1440_25fps.mp4",
     tags: ["Next.js", "Prisma", "B2B Ordering"],
   },
 ];
