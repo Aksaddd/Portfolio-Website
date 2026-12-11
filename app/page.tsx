@@ -17,10 +17,10 @@ export default function Page() {
       <Hero />
       <About />
       <Companies />
-      <Team />
       <Stack />
       <Projects />
       <Portal />
+      <Team />
       <Contact />
     </main>
   );

@@ -119,12 +119,9 @@ export const CLIENTS: Client[] = [
     industry: "Personal Care",
     location: "Jamaica, Queens",
     status: "live",
-    // Production deployment URL, from the repo's GitHub deployment record.
-    live: "https://majestic-barbershop-bksmvmivu-aksaddds-projects.vercel.app/",
-    noEmbed: true,
+    live: "https://majestic-barbershop.vercel.app/",
     repo: "https://github.com/Aksaddd/majestic-barbershop",
     image: "/previews/majestic-barbershop.webp",
-    video: "/previews/majestic-barbershop.mp4",
     tags: ["React", "Vite", "Barbershop"],
   },
   {
@@ -144,10 +141,8 @@ export const CLIENTS: Client[] = [
       "B2B ordering platform for a wholesale fruit distributor — graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
     industry: "Wholesale",
     status: "live",
-    // Latest production deployment URL, from the repo's GitHub deployment record.
-    live: "https://engp-item-list-yh9yyff18-aksaddds-projects.vercel.app/",
-    noEmbed: true,
-    // Rendered locally from the repo with its seed data.
+    live: "https://engp-item-list.vercel.app/",
+    // Fallback while the live frame loads (rendered locally from the repo).
     image: "/previews/engp.webp",
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
     tags: ["Next.js", "Prisma", "B2B Ordering"],

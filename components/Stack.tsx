@@ -42,7 +42,7 @@ export default function Stack() {
       <div className="mx-auto max-w-5xl">
         <div className="flex items-center gap-4 mb-12">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            04 — Stack
+            03 — Stack
           </span>
           <div className="hairline flex-1" />
         </div>
