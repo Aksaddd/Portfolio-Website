@@ -137,7 +137,8 @@ export const CLIENTS: Client[] = [
       "B2B ordering platform for a wholesale fruit distributor — graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
     industry: "Wholesale",
     status: "live",
-    // TODO: add the real Vercel URL to restore the live preview and "Open site".
+    // Latest production deployment URL, from the repo's GitHub deployment record.
+    live: "https://engp-item-list-yh9yyff18-aksaddds-projects.vercel.app/",
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
     tags: ["Next.js", "Prisma", "B2B Ordering"],
   },
