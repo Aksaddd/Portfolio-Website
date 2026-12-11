@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Companies from "@/components/Companies";
 import Team from "@/components/Team";
 import Stack from "@/components/Stack";
+import Method from "@/components/Method";
 import Projects from "@/components/Projects";
 import Portal from "@/components/Portal";
 import Contact from "@/components/Contact";
@@ -18,6 +19,7 @@ export default function Page() {
       <About />
       <Companies />
       <Stack />
+      <Method />
       <Projects />
       <Portal />
       <Team />

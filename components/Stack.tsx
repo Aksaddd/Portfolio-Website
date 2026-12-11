@@ -1,38 +1,80 @@
 const GROUPS: { title: string; items: string[] }[] = [
   {
     title: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "C++", "SQL", "HTML/CSS"],
+    items: ["TypeScript", "JavaScript", "Python", "C++", "C#", "SQL", "HTML/CSS"],
   },
   {
-    title: "Frameworks",
+    title: "Frontend",
     items: [
       "Next.js 14 (App Router)",
       "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "Responsive, mobile-first",
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    items: [
       "Node.js",
       "Express",
-      "Tailwind CSS",
+      "REST APIs",
+      "Serverless functions",
+      "Session auth",
+      "bcryptjs",
     ],
   },
   {
-    title: "Data & Infra",
+    title: "Data & Storage",
     items: [
       "PostgreSQL",
+      "Prisma",
       "Supabase",
+      "Supabase Realtime",
       "pgvector",
       "MongoDB Atlas",
+      "Mongoose",
+      "Firebase",
       "Cloudinary",
-      "Vercel",
     ],
   },
   {
-    title: "AI & Tooling",
+    title: "AI & Learning Systems",
     items: [
       "Anthropic Claude",
       "Google Gemini",
-      "Zustand",
-      "Supabase Realtime",
-      "bcryptjs",
+      "Multi-model routing",
+      "Vector search",
+      "SM-2 spaced repetition",
     ],
+  },
+  {
+    title: "Infrastructure & Delivery",
+    items: [
+      "Vercel",
+      "Render",
+      "GitHub Pages",
+      "Preview deploys per PR",
+      "Custom domains & DNS",
+      ".NET + WebView2 (desktop)",
+    ],
+  },
+  {
+    title: "Search & Growth",
+    items: [
+      "Google Search Console",
+      "XML sitemaps",
+      "Schema.org structured data",
+      "Open Graph",
+      "Google Ads",
+      "Conversion tracking (gtag)",
+      "Vercel Analytics",
+    ],
+  },
+  {
+    title: "Integrations & Quality",
+    items: ["Resy", "Toast", "WhatsApp ordering", "Playwright", "ESLint"],
   },
 ];
 
