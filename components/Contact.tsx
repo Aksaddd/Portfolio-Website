@@ -54,9 +54,6 @@ export default function Contact() {
 
         <footer className="mt-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-ink-muted font-mono">
           <p>© {new Date().getFullYear()} Aksad Hossain</p>
-          <p className="italic tracking-wide text-moss-300">
-            見る目を広くして、万事を見る也
-          </p>
         </footer>
       </div>
     </section>

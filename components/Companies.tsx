@@ -181,7 +181,7 @@ function BusinessCard() {
           href="#clients"
           className="inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 tracking-wide transition-colors"
         >
-          <span>See client sites</span>
+          <span>View Client Portfolio</span>
           <span aria-hidden>↓</span>
         </a>
         <a
@@ -218,7 +218,7 @@ export default function Companies() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-start gap-6 md:gap-8">
           <LearningCard />
           <BusinessCard />
         </div>
