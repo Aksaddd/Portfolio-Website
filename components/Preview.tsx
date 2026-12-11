@@ -3,6 +3,8 @@ type Props = {
   image?: string;
   title: string;
   tint?: string;
+  /** Shown in place of a URL, and on the placeholder, when there's no live site. */
+  note?: string;
 };
 
 function microlinkUrl(live: string) {
@@ -28,7 +30,7 @@ function prettyHost(url?: string) {
   }
 }
 
-export default function Preview({ live, image, title, tint }: Props) {
+export default function Preview({ live, image, title, tint, note }: Props) {
   const src = image ?? (live ? microlinkUrl(live) : null);
 
   return (
@@ -40,7 +42,7 @@ export default function Preview({ live, image, title, tint }: Props) {
         <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90" />
         <div className="ml-3 flex-1 min-w-0">
           <div className="truncate rounded-md bg-moss-950/80 border border-moss-800/80 px-2.5 py-1 font-mono text-[0.65rem] md:text-xs text-moss-200/80">
-            {live ?? prettyHost(live) ?? "localhost"}
+            {live ?? note ?? prettyHost(live)}
           </div>
         </div>
       </div>
@@ -71,7 +73,7 @@ export default function Preview({ live, image, title, tint }: Props) {
               <p className="font-serif italic text-xl md:text-2xl text-ink/80">
                 {title}
               </p>
-              <p className="mt-3 text-xs text-ink-muted">Coming online soon.</p>
+              <p className="mt-3 text-xs text-ink-muted">{note ?? "Coming online soon."}</p>
             </div>
           </div>
         )}

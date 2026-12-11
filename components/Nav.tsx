@@ -7,7 +7,7 @@ const LINKS = [
   { href: "#companies", label: "Companies" },
   { href: "#team", label: "Team" },
   { href: "#work", label: "Work" },
-  { href: "#portal", label: "Portal" },
+  { href: "#clients", label: "Clients" },
   { href: "#interests", label: "Interests" },
   { href: "#contact", label: "Contact" },
 ];

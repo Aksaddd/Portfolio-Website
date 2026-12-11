@@ -150,19 +150,14 @@ const MORE: {
   live?: string;
 }[] = [
   {
-    name: "majestic-barbershop",
-    blurb: "Modern barbershop site with booking-ready layout.",
-    href: "https://github.com/Aksaddd/majestic-barbershop",
+    name: "Live_Background",
+    blurb: "Windows 11 tray app that runs animated web wallpapers behind the desktop — including depth-aware drifting mist across two monitors.",
+    href: "https://github.com/Aksaddd/Live_Background",
   },
   {
-    name: "muebleria-jenny-yax",
-    blurb: "TypeScript storefront for a furniture business.",
-    href: "https://github.com/Aksaddd/muebleria-jenny-yax",
-  },
-  {
-    name: "Hibachi_Street_Bites",
-    blurb: "Food-truck / hibachi concept landing site.",
-    href: "https://github.com/Aksaddd/Hibachi_Street_Bites",
+    name: "minimize_application",
+    blurb: "Python utility that hides chosen app windows (Notion, VS Code) after a period of system inactivity.",
+    href: "https://github.com/Aksaddd/minimize_application",
   },
 ];
 
@@ -189,8 +184,7 @@ export default function Projects() {
             More work
           </h4>
           <p className="text-ink-muted text-sm mb-8 max-w-xl">
-            A selection of client and personal sites — small-business,
-            restaurant, and community projects shipped end-to-end.
+            Personal tools — small utilities built to scratch my own itch.
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -34,6 +34,7 @@ components/
   Contact.tsx       # Email + GitHub
 data/
   team.ts           # Team members: edit here to add/remove people
+  clients.ts        # Client roster: edit here to add a business
 public/
   team/             # Team headshots (referenced from data/team.ts)
   hero.mp4          # Hero background video

@@ -8,7 +8,7 @@
  * Without a photo, the card shows the person's initials.
  */
 
-export type Company = "Eureka Learning" | "Eureka Business Solutions";
+export type Company = "Eureka Learning" | "Eureka Business Solutions" | "Flow Productions";
 
 export type TeamMember = {
   name: string;

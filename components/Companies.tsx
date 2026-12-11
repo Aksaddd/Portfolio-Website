@@ -1,4 +1,5 @@
 import Preview from "./Preview";
+import { BUSINESS_COUNT, INDUSTRIES, LIVE_COUNT } from "@/data/clients";
 
 const EUREKA_LEARNING_URL = "https://eureka-ivory-five.vercel.app/";
 
@@ -21,9 +22,12 @@ const BUSINESS_PILLARS: { title: string; body: string }[] = [
 ];
 
 const BUSINESS_PROOF: { value: string; label: string }[] = [
-  { value: "5", label: "Local & community sites live" },
-  { value: "3", label: "Industries: food, fitness, energy" },
+  { value: String(BUSINESS_COUNT), label: "Businesses built for" },
+  { value: String(LIVE_COUNT), label: "Sites live in production" },
+  { value: String(INDUSTRIES.length), label: "Industries served" },
 ];
+
+const FLOW_URL = "https://flowproductions.net";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -85,8 +89,9 @@ function BusinessCard() {
 
       <p className="mt-6 text-ink/90 leading-relaxed">
         Websites and AI enablement for local owners with no tech team — a
-        halal kitchen, a BBQ joint, a neighborhood gym, a solar installer. We
-        ship the site, then help owners and staff put AI to work themselves.
+        halal kitchen, a barbershop, a sneaker shop, a solar installer, a
+        fruit wholesaler. We ship the site, then help owners and staff put AI
+        to work themselves.
       </p>
 
       <ol className="mt-8 space-y-5">
@@ -103,7 +108,7 @@ function BusinessCard() {
         ))}
       </ol>
 
-      <dl className="mt-8 grid grid-cols-2 border-y border-moss-800/70 divide-x divide-moss-800/70">
+      <dl className="mt-8 grid grid-cols-3 border-y border-moss-800/70 divide-x divide-moss-800/70">
         {BUSINESS_PROOF.map((s) => (
           <div key={s.label} className="py-5 px-4 first:pl-0">
             <dt className="sr-only">{s.label}</dt>
@@ -117,7 +122,7 @@ function BusinessCard() {
 
       <div className="mt-8 flex flex-wrap gap-4 text-sm">
         <a
-          href="#portal"
+          href="#clients"
           className="inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 tracking-wide transition-colors"
         >
           <span>See client sites</span>
@@ -129,6 +134,46 @@ function BusinessCard() {
         >
           <span>Work with us</span>
           <span aria-hidden>→</span>
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function FlowCard() {
+  return (
+    <article className="mt-6 md:mt-8 border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <div className="lg:col-span-5">
+        <Eyebrow>Company · 03</Eyebrow>
+        <h3 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
+          Flow <span className="italic text-moss-200">Productions</span>
+        </h3>
+        <p className="mt-2 text-ink-muted italic">Building digital experiences that flow.</p>
+      </div>
+      <div className="lg:col-span-7">
+        <p className="text-ink/90 leading-relaxed">
+          An NYC-based web and app development agency on a monthly subscription
+          model — no contracts, cancel anytime. Web, app, and infrastructure
+          work for businesses that want a dev team without hiring one.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {["Web development", "App development", "Infrastructure", "Subscription"].map((t) => (
+            <li
+              key={t}
+              className="text-[0.7rem] tracking-wide font-mono text-moss-200/90 border border-moss-700/50 rounded-full px-2 py-0.5"
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={FLOW_URL}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-moss-300/40 bg-moss-300/10 hover:bg-moss-300/20 text-ink px-4 py-2 text-sm tracking-wide transition-colors"
+        >
+          <span>Visit Flow Productions</span>
+          <span aria-hidden>↗</span>
         </a>
       </div>
     </article>
@@ -148,12 +193,13 @@ export default function Companies() {
 
         <div className="mb-12 max-w-3xl">
           <h2 className="font-serif text-4xl md:text-6xl text-ink leading-[1.08]">
-            Two companies,{" "}
+            Three companies,{" "}
             <span className="italic text-moss-200">one craft</span>.
           </h2>
           <p className="mt-5 text-ink-muted text-base md:text-lg leading-relaxed">
-            One teaches people to understand hard things. The other helps local
+            One teaches people to understand hard things. One helps local
             businesses understand — and use — the tools changing around them.
+            And one builds the software behind both.
           </p>
         </div>
 
@@ -161,6 +207,8 @@ export default function Companies() {
           <LearningCard />
           <BusinessCard />
         </div>
+
+        <FlowCard />
       </div>
     </section>
   );
