@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
+import Bookcase from "@/components/Bookcase";
+import { BOOKS } from "@/data/books";
 
 const ZED_ICON =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png";
@@ -70,12 +72,6 @@ function FaceOff() {
           <span className="absolute -bottom-1 left-[12%] h-2 w-[45%] rounded-[50%] bg-black/50 blur-[3px]" />
         </div>
 
-        <div className="hidden sm:flex flex-col items-center pb-4 md:pb-6">
-          <span className="font-mono text-[0.6rem] tracking-[0.3em] uppercase text-moss-300/70">
-            Mega Man Zero · Pokémon
-          </span>
-        </div>
-
         <div className="relative">
           {/* Trimmed to the sprite, so its feet sit on the floor line; sized to match Zero */}
           <img
@@ -109,7 +105,7 @@ export default function FounderProfile() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
         {/* Training */}
         <div className={CARD}>
           <div className="flex items-center gap-3 mb-5 text-moss-200">
@@ -168,17 +164,29 @@ export default function FounderProfile() {
           </div>
         </div>
 
-        {/* Reading */}
-        <div className={CARD}>
-          <div className="flex items-center gap-3 mb-5">
+      </div>
+
+      {/* Reading: every book in the Eureka library */}
+      <div className={`${CARD} mt-5 md:mt-6`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-5">
+          <div className="flex items-center gap-3">
             <span aria-hidden className="text-2xl leading-none">📖</span>
             <h3 className="font-serif text-xl text-ink">Reading</h3>
           </div>
-          <Label>On the shelf</Label>
-          <p className="text-sm text-ink-muted leading-relaxed">
-            Fiction, philosophy, and the craft of practice.
+          <p className="text-sm text-ink-muted">
+            {BOOKS.length} books read and built into{" "}
+            <a
+              href="https://eureka.it.com/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-moss-200 hover:text-ink transition-colors"
+            >
+              Eureka
+            </a>
+            .
           </p>
         </div>
+        <Bookcase />
       </div>
 
       <FaceOff />

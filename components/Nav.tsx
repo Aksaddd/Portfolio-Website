@@ -31,14 +31,8 @@ export default function Nav() {
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-between">
-        <a
-          href="#top"
-          className="font-serif italic text-lg tracking-wide text-ink hover:text-moss-200 transition-colors"
-        >
-          Aksad<span className="text-moss-300">.</span>
-        </a>
-        <ul className="flex items-center gap-4 md:gap-8 text-xs md:text-sm overflow-x-auto whitespace-nowrap ml-6 [scrollbar-width:none]">
+      <div className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-start md:justify-end">
+        <ul className="w-full md:w-auto flex items-center gap-5 md:gap-8 text-xs md:text-sm overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
