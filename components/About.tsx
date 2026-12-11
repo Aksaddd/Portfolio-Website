@@ -70,9 +70,8 @@ function FaceOff() {
           <span className="absolute -bottom-1 left-[12%] h-2 w-[45%] rounded-[50%] bg-black/50 blur-[3px]" />
         </div>
 
-        <div className="hidden sm:flex flex-col items-center pb-6 md:pb-10">
-          <span className="font-serif italic text-2xl md:text-3xl text-moss-200/80">vs</span>
-          <span className="mt-2 font-mono text-[0.6rem] tracking-[0.3em] uppercase text-moss-300/70">
+        <div className="hidden sm:flex flex-col items-center pb-4 md:pb-6">
+          <span className="font-mono text-[0.6rem] tracking-[0.3em] uppercase text-moss-300/70">
             Mega Man Zero · Pokémon
           </span>
         </div>

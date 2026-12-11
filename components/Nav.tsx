@@ -23,10 +23,12 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      // The border is always present and only its color fades: dropping the
+      // border while transitioning animated it through the default light gray.
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
         scrolled
-          ? "backdrop-blur-md bg-moss-950/60 border-b border-moss-800/60"
-          : "bg-transparent"
+          ? "backdrop-blur-md bg-moss-950/60 border-moss-800/60"
+          : "bg-transparent border-transparent"
       }`}
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-between">
