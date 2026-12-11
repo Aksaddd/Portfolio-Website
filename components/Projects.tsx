@@ -7,7 +7,8 @@ type Project = {
   blurb: string;
   bullets: string[];
   tech: string[];
-  repo: string;
+  /** Omit for a private repository. */
+  repo?: string;
   live?: string;
   image?: string;
 };
@@ -15,28 +16,20 @@ type Project = {
 const FEATURED: Project[] = [
   {
     index: "01",
-    title: "Quant-Review",
-    subtitle: "AI ed-tech platform for quant-finance interview mastery",
+    title: "Eureka",
+    subtitle: "A smarter way to study — the platform behind Eureka Learning",
     blurb:
-      "An interactive learning environment that pairs spaced-repetition with an AI Socratic tutor. Students commit an approach before hints unlock — building the discipline behind the answer, not just the answer.",
+      "One study platform for many classes. Each class gets its own study guide built from the real course — the lectures, the assigned readings, the professor's slides — and students open it with the class code their professor gives them.",
     bullets: [
-      "SM-2 spaced repetition extended to both flashcards and full problems",
-      "Provider-agnostic AI router across Claude and Gemini, with weakness profiling and adaptive difficulty",
-      "Dual curriculum: 149 problems from Zhou's quant interview guide + 55 items from Meyers' Effective C++",
-      "Gamified XP, fiero-moment animations, and real-time session feedback via Supabase Realtime",
+      "68 classes and books, including study guides for courses at Queens College, NYU, QCC, and City College",
+      "Read & Learn chapters, topic drills, timed mock exams with optional instant feedback, and review games",
+      "Active Reader: whole books with a question at nearly every paragraph and definitions where ideas first appear",
+      "Free GED prep: 28 full-length mock exams and 1,099 questions across all four tests, with a Blind Spots report",
+      "Accounts with progress synced across devices",
     ],
-    tech: [
-      "Next.js 14",
-      "TypeScript",
-      "Tailwind",
-      "Supabase",
-      "pgvector",
-      "Zustand",
-      "Claude",
-      "Gemini",
-    ],
-    repo: "https://github.com/Aksaddd/Quant-Review",
-    live: "https://quant-review.vercel.app/",
+    tech: ["HTML/CSS/JS", "Firebase", "Node.js tooling", "Vercel"],
+    live: "https://eureka.it.com/",
+    image: "/previews/eureka-learning.webp",
   },
   {
     index: "02",
@@ -117,6 +110,7 @@ function ProjectCard({ p }: { p: Project }) {
           </ul>
 
           <div className="flex flex-wrap gap-5 text-sm">
+            {p.repo && (
             <a
               href={p.repo}
               target="_blank"
@@ -126,6 +120,7 @@ function ProjectCard({ p }: { p: Project }) {
               <span>View repository</span>
               <span aria-hidden>→</span>
             </a>
+            )}
             {p.live && (
               <a
                 href={p.live}
@@ -150,6 +145,11 @@ const MORE: {
   href: string;
   live?: string;
 }[] = [
+  {
+    name: "Quant-Review",
+    blurb: "AI tutor for quant-finance interviews: spaced repetition plus a Socratic tutor routed across Claude and Gemini.",
+    href: "https://github.com/Aksaddd/Quant-Review",
+  },
   {
     name: "Live_Background",
     blurb: "Windows 11 tray app that runs animated web wallpapers behind the desktop — including depth-aware drifting mist across two monitors.",
@@ -185,7 +185,7 @@ export default function Projects() {
             More work
           </h4>
           <p className="text-ink-muted text-sm mb-8 max-w-xl">
-            Personal tools — small utilities built to scratch my own itch.
+            Earlier products and personal tools.
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

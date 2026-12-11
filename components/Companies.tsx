@@ -119,7 +119,7 @@ function LearningCard() {
           href="#work"
           className="inline-flex items-center gap-2 text-ink-muted hover:text-ink transition-colors tracking-wide px-1 py-2"
         >
-          <span>See Quant-Review</span>
+          <span>See the platform</span>
           <span aria-hidden>↓</span>
         </a>
       </div>
