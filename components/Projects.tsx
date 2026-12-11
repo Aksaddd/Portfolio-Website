@@ -142,26 +142,37 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-const MORE: {
+type MoreItem = {
   name: string;
   blurb: string;
-  href: string;
+  repo: string;
+  /** Where clicking the window goes; defaults to the repo. */
   live?: string;
-}[] = [
+  image: string;
+  video?: string;
+  tags: string[];
+};
+
+const MORE: MoreItem[] = [
   {
     name: "Quant-Review",
-    blurb: "AI tutor for quant-finance interviews: spaced repetition plus a Socratic tutor routed across Claude and Gemini.",
-    href: "https://github.com/Aksaddd/Quant-Review",
+    blurb:
+      "AI tutor for quant-finance interviews: every problem from Zhou's guide, read word-for-word, then drilled with SM-2 spaced repetition and a Socratic tutor routed across Claude and Gemini.",
+    repo: "https://github.com/Aksaddd/Quant-Review",
+    live: "https://quant-review.vercel.app/",
+    // Rendered locally from the repo.
+    image: "/previews/quant-review.webp",
+    tags: ["Next.js", "Supabase", "Claude", "Gemini"],
   },
   {
-    name: "Live_Background",
-    blurb: "Windows 11 tray app that runs animated web wallpapers behind the desktop — including depth-aware drifting mist across two monitors.",
-    href: "https://github.com/Aksaddd/Live_Background",
-  },
-  {
-    name: "minimize_application",
-    blurb: "Python utility that hides chosen app windows (Notion, VS Code) after a period of system inactivity.",
-    href: "https://github.com/Aksaddd/minimize_application",
+    name: "Live Background",
+    blurb:
+      "Windows 11 tray app that runs animated web wallpapers behind the desktop icons — including Misty Ridge, depth-aware drifting mist across a two-monitor forest panorama.",
+    repo: "https://github.com/Aksaddd/Live_Background",
+    // Recorded from the repo's own Misty Ridge wallpaper build.
+    image: "/previews/live-background.webp",
+    video: "/previews/live-background.mp4",
+    tags: ["C# / .NET", "WebView2", "JavaScript"],
   },
 ];
 
@@ -188,28 +199,46 @@ export default function Projects() {
             More work
           </h4>
           <p className="text-ink-muted text-sm mb-8 max-w-xl">
-            Earlier products and personal tools.
+            An earlier AI product, and a desktop tool.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {MORE.map((m) => (
-              <li key={m.name}>
-                <a
-                  href={m.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="block border border-moss-800/60 hover:border-moss-600/80 bg-moss-900/20 hover:bg-moss-900/40 rounded-lg p-5 transition-colors group h-full"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-sm text-ink group-hover:text-moss-200">
-                      {m.name}
-                    </span>
-                    <span aria-hidden className="text-moss-300">↗</span>
-                  </div>
-                  <p className="mt-2 text-xs text-ink-muted leading-relaxed">
-                    {m.blurb}
-                  </p>
-                </a>
+              <li
+                key={m.name}
+                className="border border-moss-800/60 bg-moss-900/20 hover:bg-moss-900/40 rounded-xl p-5 md:p-6 transition-colors flex flex-col"
+              >
+                <Preview
+                  live={m.live ?? m.repo}
+                  image={m.image}
+                  video={m.video}
+                  title={m.name}
+                  // Screens and recordings rather than embeds: a repo page or an
+                  // app that refuses framing would otherwise show a blank window.
+                  noEmbed
+                />
+                <div className="mt-5 flex items-start justify-between gap-3">
+                  <h5 className="font-serif text-2xl text-ink leading-tight">{m.name}</h5>
+                  <a
+                    href={m.repo}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="shrink-0 mt-1 text-sm text-ink-muted hover:text-ink transition-colors"
+                  >
+                    View code <span aria-hidden>→</span>
+                  </a>
+                </div>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed flex-1">{m.blurb}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {m.tags.map((t) => (
+                    <li
+                      key={t}
+                      className="text-[0.7rem] tracking-wide font-mono text-moss-200/90 border border-moss-700/50 rounded-full px-2 py-0.5"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
