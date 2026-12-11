@@ -8,7 +8,7 @@ const BUSINESS_PILLARS: { title: string; body: string }[] = [
   {
     title: "Sit with the owner",
     body:
-      "Walk the real workflow — quotes, scheduling, menus, follow-ups, reviews — and find the few places AI earns its keep.",
+      "Walk the real workflow (quotes, scheduling, menus, follow-ups, reviews) and find the few places AI earns its keep.",
   },
   {
     title: "Teach in the open",
@@ -47,8 +47,8 @@ function LearningCard() {
 
       <p className="mt-6 text-ink/90 leading-relaxed">
         A smarter way to study. We work with students across New York&rsquo;s
-        colleges to turn their actual courses — the lectures, the assigned
-        readings, the professor&rsquo;s slides — into study guides: Read &amp;
+        colleges to turn their actual courses (the lectures, the assigned
+        readings, the professor&rsquo;s slides) into study guides: Read &amp;
         Learn chapters, drills, and mock exams, in a library of{" "}
         {LIBRARY_SIZE} classes and books.
       </p>
@@ -140,13 +140,13 @@ function BusinessCard() {
       </p>
 
       <p className="mt-6 text-ink/90 leading-relaxed">
-        Websites and AI enablement for local owners with no tech team — a
+        Websites and AI enablement for local owners with no tech team: a
         halal kitchen, a barbershop, a sneaker shop, a solar installer, a
         fruit wholesaler. We ship the site, then help owners and staff put AI
         to work themselves.
       </p>
       <p className="mt-4 text-sm text-ink-muted leading-relaxed">
-        Web, app, and infrastructure work on a monthly subscription — no
+        Web, app, and infrastructure work on a monthly subscription. No
         contracts, cancel anytime. A dev team without hiring one.
       </p>
 
@@ -214,7 +214,7 @@ export default function Companies() {
           </h2>
           <p className="mt-5 text-ink-muted text-base md:text-lg leading-relaxed">
             One teaches people to understand hard things. The other helps local
-            businesses understand — and use — the tools changing around them.
+            businesses understand and use the tools changing around them.
           </p>
         </div>
 

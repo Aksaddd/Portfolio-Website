@@ -107,7 +107,7 @@ export default function Portal() {
               <span className="italic text-forest">built for</span>.
             </h2>
             <p className="mt-4 text-ink-muted text-sm md:text-base leading-relaxed">
-              Restaurants, shops, a barbershop, a wholesaler, an author — owners
+              Restaurants, shops, a barbershop, a wholesaler, an author: owners
               without a tech team. Live sites open the real thing.
             </p>
           </div>

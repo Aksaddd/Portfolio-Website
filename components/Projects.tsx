@@ -17,9 +17,9 @@ const FEATURED: Project[] = [
   {
     index: "01",
     title: "Eureka",
-    subtitle: "A smarter way to study — the platform behind Eureka Learning",
+    subtitle: "A smarter way to study: the platform behind Eureka Learning",
     blurb:
-      "One study platform for many classes. Each class gets its own study guide built from the real course — the lectures, the assigned readings, the professor's slides — and students open it with the class code their professor gives them.",
+      "One study platform for many classes. Each class gets its own study guide built from the real course (the lectures, the assigned readings, the professor's slides), and students open it with the class code their professor gives them.",
     bullets: [
       "68 classes and books, including study guides for courses at Queens College, NYU, QCC, and City College",
       "Read & Learn chapters, topic drills, timed mock exams with optional instant feedback, and review games",
@@ -41,7 +41,7 @@ const FEATURED: Project[] = [
       "Elegant video-backed landing with rotating multilingual 'Coming Soon' (EN / KR / ZH / JP)",
       "Secure admin portal with bcrypt auth for menu, gallery, and hours management",
       "Dynamic menu and gallery pulled from MongoDB Atlas; images served via Cloudinary",
-      "Serverless deployment on Vercel — one code path, reliable across regions",
+      "Serverless deployment on Vercel: one code path, reliable across regions",
     ],
     tech: [
       "HTML/CSS/JS",
@@ -167,7 +167,7 @@ const MORE: MoreItem[] = [
   {
     name: "Live Background",
     blurb:
-      "Windows 11 tray app that runs animated web wallpapers behind the desktop icons — including Misty Ridge, depth-aware drifting mist across a two-monitor forest panorama.",
+      "Windows 11 tray app that runs animated web wallpapers behind the desktop icons, including Misty Ridge: depth-aware drifting mist across a two-monitor forest panorama.",
     repo: "https://github.com/Aksaddd/Live_Background",
     // Recorded from the repo's own Misty Ridge wallpaper build.
     image: "/previews/live-background.webp",

@@ -222,7 +222,7 @@ export default function Preview({ live, image, video, title, tint, note, noEmbed
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={src}
-            alt={`${title} — live preview`}
+            alt={`Live preview of ${title}`}
             loading="lazy"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover object-top"
@@ -264,7 +264,7 @@ export default function Preview({ live, image, video, title, tint, note, noEmbed
         {showFrame && (
           <iframe
             src={live}
-            title={`${title} — live site`}
+            title={`${title} live site`}
             aria-hidden
             tabIndex={-1}
             loading="lazy"

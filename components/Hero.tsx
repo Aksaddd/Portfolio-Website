@@ -18,7 +18,7 @@ export default function Hero() {
             &ldquo;Once you see things broadly, you will be able to see anything.&rdquo;
           </p>
           <p className="mt-2 text-[0.6rem] md:text-[0.65rem] tracking-[0.25em] uppercase text-moss-300/80">
-            — Miyamoto Musashi
+            Miyamoto Musashi
           </p>
         </div>
       </div>

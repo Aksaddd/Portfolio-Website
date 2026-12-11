@@ -35,7 +35,7 @@ export const CLIENTS: Client[] = [
   {
     name: "No 1 Halal Kitchen",
     blurb:
-      "Restaurant website for a halal kitchen — menu, hours, location, and an ordering-ready layout. Custom domain on Vercel.",
+      "Restaurant website for a halal kitchen: menu, hours, location, and an ordering-ready layout. Custom domain on Vercel.",
     industry: "Food & Hospitality",
     status: "live",
     live: "https://www.no1halalkitchen.com/",
@@ -57,7 +57,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Neighborhood Solar Experts",
     blurb:
-      "Lead-generation landing for a residential solar company — pitch sections and a contact flow tuned for conversion. Shipped on Render with a .energy domain.",
+      "Lead-generation landing for a residential solar company: pitch sections and a contact flow tuned for conversion. Shipped on Render with a .energy domain.",
     industry: "Energy",
     status: "live",
     live: "https://neighborhoodsolarexpert.energy/",
@@ -68,7 +68,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Bodhi Fitness",
     blurb:
-      "Landing page for a neighborhood gym — class schedule, membership pitch, and a contact flow built for mobile walk-ins.",
+      "Landing page for a neighborhood gym: class schedule, membership pitch, and a contact flow built for mobile walk-ins.",
     industry: "Fitness",
     status: "live",
     live: "https://bodhi-fitness-website.vercel.app/",
@@ -79,7 +79,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Akza BBQ",
     blurb:
-      "Brand landing for a BBQ joint — menu, hours, and a hero that keeps people scrolling toward the call to order.",
+      "Brand landing for a BBQ joint: menu, hours, and a hero that keeps people scrolling toward the call to order.",
     industry: "Food & Hospitality",
     status: "live",
     live: "https://akza-bbq.vercel.app/",
@@ -90,7 +90,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Mueblería Jenny Yax",
     blurb:
-      "Bilingual catalog for a family-owned handcrafted furniture workshop in Sololá, Guatemala — WhatsApp-first ordering, admin panel, and inquiry tracking.",
+      "Bilingual catalog for a family-owned handcrafted furniture workshop in Sololá, Guatemala: WhatsApp-first ordering, admin panel, and inquiry tracking.",
     industry: "Retail",
     location: "Sololá, Guatemala",
     status: "live",
@@ -102,7 +102,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Exclusive Sneakers",
     blurb:
-      "Storefront site for a premium sneaker consignment shop — inventory showcase, consignment info, and in-store photography.",
+      "Storefront site for a premium sneaker consignment shop: inventory showcase, consignment info, and in-store photography.",
     industry: "Retail",
     location: "Jamaica, Queens",
     status: "live",
@@ -115,7 +115,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Majestic Barbershop",
     blurb:
-      "Site for a walk-in barbershop — services menu with photos, video walkthrough of the shop, and a booking-ready layout.",
+      "Site for a walk-in barbershop: services menu with photos, video walkthrough of the shop, and a booking-ready layout.",
     industry: "Personal Care",
     location: "Jamaica, Queens",
     status: "live",
@@ -138,7 +138,7 @@ export const CLIENTS: Client[] = [
   {
     name: "ENGP",
     blurb:
-      "B2B ordering platform for a wholesale fruit distributor — graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
+      "B2B ordering platform for a wholesale fruit distributor: graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
     industry: "Wholesale",
     status: "live",
     live: "https://engp-item-list.vercel.app/",

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aksad Hossain — Portfolio",
+  title: "Aksad Hossain · Portfolio",
   description:
-    "Aksad Hossain — founder of Eureka Learning and Eureka Business Solutions. Full-stack engineer building AI-assisted learning and helping local businesses put AI to work.",
+    "Aksad Hossain, founder of Eureka Learning and Eureka Business Solutions. Full-stack engineer building AI-assisted learning and helping local businesses put AI to work.",
   openGraph: {
-    title: "Aksad Hossain — Portfolio",
+    title: "Aksad Hossain · Portfolio",
     description:
       "Founder of Eureka Learning and Eureka Business Solutions.",
     type: "website",
