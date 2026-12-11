@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 type Props = {
   live?: string;
   image?: string;
+  /** Looping muted video to play in the window (used when there's no live site to embed). */
+  video?: string;
   title: string;
   tint?: string;
   /** Shown in place of a URL, and on the placeholder, when there's no live site. */
@@ -104,9 +106,11 @@ function useNearViewport(ref: React.RefObject<HTMLElement>) {
   return near;
 }
 
-export default function Preview({ live, image, title, tint, note }: Props) {
+export default function Preview({ live, image, video, title, tint, note }: Props) {
   const src = image ?? (live ? microlinkUrl(live) : null);
-  const canPlay = useCanPlay() && Boolean(live);
+  const motionOk = useCanPlay();
+  const canPlay = motionOk && Boolean(live);
+  const canPlayVideo = motionOk;
 
   const [imgFailed, setImgFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -238,6 +242,19 @@ export default function Preview({ live, image, title, tint, note }: Props) {
               </p>
             </div>
           </div>
+        )}
+
+        {video && !showFrame && canPlayVideo && near && (
+          <video
+            src={video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         )}
 
         {showFrame && (

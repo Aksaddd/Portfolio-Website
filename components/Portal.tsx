@@ -10,6 +10,7 @@ function Card({ c }: { c: Client }) {
         <Preview
           live={c.live}
           image={c.image}
+          video={c.video}
           title={c.name}
           note={hasLink ? undefined : isLive ? "Live on Vercel" : "Built · not yet public"}
         />

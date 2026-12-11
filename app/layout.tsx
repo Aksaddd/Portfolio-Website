@@ -28,7 +28,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="noise font-sans antialiased bg-moss-950 text-ink">
+      <body className="noise font-sans antialiased text-ink">
         {children}
       </body>
     </html>

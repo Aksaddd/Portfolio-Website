@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import Backdrop from "@/components/Backdrop";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Companies from "@/components/Companies";
@@ -12,6 +13,7 @@ import Contact from "@/components/Contact";
 export default function Page() {
   return (
     <main className="relative">
+      <Backdrop />
       <Nav />
       <Hero />
       <About />

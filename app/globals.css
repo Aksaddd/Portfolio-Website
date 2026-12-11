@@ -8,9 +8,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+html {
+  background-color: #050a07;
+}
+
+/* Transparent on purpose: a body background paints over the fixed video
+   backdrop (components/Backdrop.tsx). The page color comes from html. */
 html,
 body {
-  background-color: #050a07;
   color: #e8efe9;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
