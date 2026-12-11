@@ -1,6 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Bookcase from "@/components/Bookcase";
-import { BOOKS } from "@/data/books";
 
 const ZED_ICON =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png";
@@ -64,8 +62,8 @@ export default function FounderProfile() {
           Aksad · Off the clock
         </p>
         <p className="text-ink-muted text-sm md:text-base leading-relaxed">
-          Outside the keyboard, the same pursuit of flow shows up in training,
-          in competitive games, and in books.
+          Outside the keyboard, the same pursuit of flow shows up in training
+          and in competitive games.
         </p>
       </div>
 
@@ -143,32 +141,7 @@ export default function FounderProfile() {
             <p className="text-sm text-ink-muted leading-relaxed">The Mega Man Zero series.</p>
           </div>
         </div>
-
       </div>
-
-      {/* Reading: every book in the Eureka library */}
-      <div className={`${CARD} mt-5 md:mt-6 md:w-fit max-w-full !p-5`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-5">
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="text-xl leading-none">📖</span>
-            <h3 className="font-serif text-lg text-ink">Reading</h3>
-          </div>
-          <p className="text-sm text-ink-muted">
-            {BOOKS.length} books read and built into{" "}
-            <a
-              href="https://eureka.it.com/"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-moss-200 hover:text-ink transition-colors"
-            >
-              Eureka
-            </a>
-            .
-          </p>
-        </div>
-        <Bookcase />
-      </div>
-
     </div>
   );
 }
