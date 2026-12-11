@@ -2,8 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   // Static HTML export for hosts like Surge, GitHub Pages, S3, etc.
-  // Vercel will ignore this and do its own optimized build.
-  output: "export",
+  // Skipped on Vercel (which sets VERCEL=1 during builds): there the regular
+  // Next.js build is served directly, so the result doesn't depend on the
+  // project's Output Directory setting.
+  output: process.env.VERCEL ? undefined : "export",
   images: {
     unoptimized: true,
     remotePatterns: [
