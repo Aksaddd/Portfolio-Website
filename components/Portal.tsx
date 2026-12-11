@@ -1,9 +1,11 @@
 import Preview from "./Preview";
 import { BUSINESS_COUNT, CLIENTS, INDUSTRIES, LIVE_COUNT, type Client } from "@/data/clients";
+import { testimonialFor } from "@/data/testimonials";
 
 function Card({ c }: { c: Client }) {
   const isLive = c.status === "live";
   const hasLink = Boolean(c.live);
+  const said = testimonialFor(c.name);
   return (
     <article className="group relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-5 md:p-7 flex flex-col">
       <div className="mb-5">
@@ -49,6 +51,15 @@ function Card({ c }: { c: Client }) {
       </p>
 
       <p className="text-ink-muted leading-relaxed text-sm mb-5 flex-1">{c.blurb}</p>
+
+      {said && (
+        <blockquote className="mb-5 border-l-2 border-forest pl-4">
+          <p className="font-serif italic text-ink leading-snug">&ldquo;{said.quote}&rdquo;</p>
+          <footer className="mt-2 text-xs text-ink-muted">
+            {said.name}, {said.role}
+          </footer>
+        </blockquote>
+      )}
 
       <ul className="flex flex-wrap gap-1.5 mb-6">
         {c.tags.map((t) => (

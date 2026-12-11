@@ -8,6 +8,7 @@ import Stack from "@/components/Stack";
 import Method from "@/components/Method";
 import Projects from "@/components/Projects";
 import Portal from "@/components/Portal";
+import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 
 export default function Page() {
@@ -22,6 +23,7 @@ export default function Page() {
       <Method />
       <Projects />
       <Portal />
+      <Testimonials />
       <Team />
       <Contact />
     </main>
