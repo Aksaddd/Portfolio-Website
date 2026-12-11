@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { TEAM, type TeamMember } from "@/data/team";
+import FounderProfile from "@/components/FounderProfile";
 
 function initials(name: string) {
   return name
@@ -103,6 +104,8 @@ export default function Team() {
             </li>
           ))}
         </ul>
+
+        <FounderProfile />
       </div>
     </section>
   );
