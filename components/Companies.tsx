@@ -38,7 +38,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function LearningCard() {
   return (
-    <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 overflow-hidden flex flex-col">
+    <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 flex flex-col">
       <Eyebrow>Company · 01</Eyebrow>
       <h3 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
         Eureka <span className="italic text-moss-200">Learning</span>
@@ -129,7 +129,7 @@ function LearningCard() {
 
 function BusinessCard() {
   return (
-    <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 overflow-hidden flex flex-col">
+    <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 flex flex-col">
       <Eyebrow>Company · 02</Eyebrow>
       <h3 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
         Eureka <span className="italic text-moss-200">Business Solutions</span>

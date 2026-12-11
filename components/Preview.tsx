@@ -14,6 +14,36 @@ type Props = {
 // The live site is rendered at this desktop viewport, then scaled down to fit.
 const VIEW_W = 1280;
 const VIEW_H = 800;
+// Extra frame width past the visible area, so an embedded site's scrollbar
+// (if a browser ignores scrolling="no") falls outside the window and is cut off.
+const SCROLLBAR_CLIP = 24;
+
+// Hover zoom: the window grows to this width (at most this share of the
+// screen), staying this far from the screen's edges and below the nav bar.
+const ZOOM_MAX_W = 960;
+const ZOOM_MAX_SHARE = 0.8;
+const ZOOM_EDGE = 24;
+const ZOOM_TOP = 80;
+const ZOOM_DELAY_MS = 120;
+
+type Zoom = { x: number; y: number; s: number };
+
+/** Where the window should move and how far it should scale to fill the screen, kept fully on screen. */
+function zoomFor(rect: DOMRect): Zoom {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const byWidth = Math.min(ZOOM_MAX_W, vw * ZOOM_MAX_SHARE) / rect.width;
+  const byHeight = (vh - ZOOM_TOP - ZOOM_EDGE) / rect.height;
+  const s = Math.max(1, Math.min(byWidth, byHeight));
+  const w = rect.width * s;
+  const h = rect.height * s;
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  const left = clamp(cx - w / 2, ZOOM_EDGE, vw - ZOOM_EDGE - w);
+  const top = clamp(cy - h / 2, ZOOM_TOP, vh - ZOOM_EDGE - h);
+  return { x: left + w / 2 - cx, y: top + h / 2 - cy, s };
+}
 
 function microlinkUrl(live: string) {
   const params = new URLSearchParams({
@@ -82,6 +112,34 @@ export default function Preview({ live, image, title, tint, note }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [scale, setScale] = useState(0.25);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  const zoomTimer = useRef<number>();
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+
+  const startZoom = () => {
+    const el = rootRef.current;
+    if (!el) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    window.clearTimeout(zoomTimer.current);
+    zoomTimer.current = window.setTimeout(() => setZoom(zoomFor(el.getBoundingClientRect())), ZOOM_DELAY_MS);
+  };
+  const endZoom = () => {
+    window.clearTimeout(zoomTimer.current);
+    setZoom(null);
+  };
+
+  // The zoom is placed for the current scroll position: drop it on scroll or resize.
+  useEffect(() => {
+    if (!zoom) return;
+    const off = () => setZoom(null);
+    window.addEventListener("scroll", off, { passive: true });
+    window.addEventListener("resize", off);
+    return () => {
+      window.removeEventListener("scroll", off);
+      window.removeEventListener("resize", off);
+    };
+  }, [zoom]);
+  useEffect(() => () => window.clearTimeout(zoomTimer.current), []);
 
   // Keep the 1280px-wide live frame scaled to the window's current width.
   useEffect(() => {
@@ -111,9 +169,27 @@ export default function Preview({ live, image, title, tint, note }: Props) {
     : {};
 
   return (
+    <>
+    {/* Dims the page behind a zoomed window */}
+    <div
+      aria-hidden
+      className={`pointer-events-none fixed inset-0 z-30 bg-moss-950/70 backdrop-blur-[2px] transition-opacity duration-500 ${
+        zoom ? "opacity-100" : "opacity-0"
+      }`}
+    />
     <Root
       {...rootProps}
-      className="group/preview relative z-0 block w-full overflow-hidden rounded-lg border border-moss-700/60 bg-moss-950/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,border-color] duration-500 ease-out will-change-transform hover:z-20 hover:scale-[1.06] hover:border-moss-400/60 hover:shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85)] motion-reduce:transition-none motion-reduce:hover:scale-100"
+      ref={rootRef as React.Ref<HTMLAnchorElement & HTMLDivElement>}
+      onMouseEnter={startZoom}
+      onMouseLeave={endZoom}
+      style={{
+        transform: zoom ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})` : undefined,
+      }}
+      className={`group/preview relative block w-full overflow-hidden rounded-lg border bg-moss-950/70 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
+        zoom
+          ? "z-40 border-moss-400/60 shadow-[0_40px_120px_-10px_rgba(0,0,0,0.9)]"
+          : "z-0 border-moss-700/60 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] hover:border-moss-400/60"
+      }`}
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-3 py-2 border-b border-moss-800/80 bg-moss-900/70">
@@ -172,11 +248,12 @@ export default function Preview({ live, image, title, tint, note }: Props) {
             tabIndex={-1}
             loading="lazy"
             sandbox="allow-scripts allow-same-origin"
+            scrolling="no"
             onLoad={() => setLoaded(true)}
             className={`pointer-events-none absolute left-0 top-0 origin-top-left border-0 bg-moss-950 transition-opacity duration-500 ${
               loaded ? "opacity-100" : "opacity-0"
             }`}
-            style={{ width: VIEW_W, height: VIEW_H, transform: `scale(${scale})` }}
+            style={{ width: VIEW_W + SCROLLBAR_CLIP, height: VIEW_H, transform: `scale(${scale})` }}
           />
         )}
 
@@ -190,5 +267,6 @@ export default function Preview({ live, image, title, tint, note }: Props) {
         />
       </div>
     </Root>
+    </>
   );
 }

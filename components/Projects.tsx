@@ -60,9 +60,12 @@ const FEATURED: Project[] = [
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <article className="group relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 overflow-hidden">
-      <div className="absolute -top-10 -right-8 select-none pointer-events-none font-serif text-[9rem] md:text-[12rem] leading-none text-moss-800/40 group-hover:text-moss-700/50 transition-colors">
-        {p.index}
+    <article className="group relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10">
+      {/* Big index numeral, clipped to the card on its own so the preview can grow past the card on hover */}
+      <div aria-hidden className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
+        <div className="absolute -top-10 -right-8 select-none font-serif text-[9rem] md:text-[12rem] leading-none text-moss-800/40 group-hover:text-moss-700/50 transition-colors">
+          {p.index}
+        </div>
       </div>
 
       <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

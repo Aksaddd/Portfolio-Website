@@ -98,7 +98,7 @@ export const CLIENTS: Client[] = [
     industry: "Retail",
     location: "Jamaica, Queens",
     status: "live",
-    live: "https://exclusive-sneakers.vercel.app/",
+    // TODO: add the real Vercel URL to restore the live preview and "Open site".
     repo: "https://github.com/Aksaddd/exclusive-sneakers",
     image: "/previews/exclusive-sneakers.webp",
     tags: ["HTML/CSS", "Retail", "Consignment"],
@@ -110,7 +110,7 @@ export const CLIENTS: Client[] = [
     industry: "Personal Care",
     location: "Jamaica, Queens",
     status: "live",
-    live: "https://majestic-barbershop.vercel.app/",
+    // TODO: add the real Vercel URL to restore the live preview and "Open site".
     repo: "https://github.com/Aksaddd/majestic-barbershop",
     image: "/previews/majestic-barbershop.webp",
     tags: ["React", "Vite", "Barbershop"],
@@ -121,7 +121,7 @@ export const CLIENTS: Client[] = [
       "Storefront for two self-published Test-cricket reference books by statistician Ramnarine “Shako” Sambhudat, with forewords by Lance Gibbs.",
     industry: "Publishing",
     status: "live",
-    live: "https://cricket-website.vercel.app/",
+    live: "https://www.sambhudat.org/",
     repo: "https://github.com/Aksaddd/cricket_website",
     image: "/previews/shako-cricket.webp",
     tags: ["HTML/CSS", "E-commerce", "Author"],
@@ -132,7 +132,7 @@ export const CLIENTS: Client[] = [
       "B2B ordering platform for a wholesale fruit distributor — graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
     industry: "Wholesale",
     status: "live",
-    live: "https://engp-item-list.vercel.app/",
+    // TODO: add the real Vercel URL to restore the live preview and "Open site".
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
     tags: ["Next.js", "Prisma", "B2B Ordering"],
   },

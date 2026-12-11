@@ -2,21 +2,22 @@ import Preview from "./Preview";
 import { BUSINESS_COUNT, CLIENTS, INDUSTRIES, LIVE_COUNT, type Client } from "@/data/clients";
 
 function Card({ c }: { c: Client }) {
-  const isLive = c.status === "live" && c.live;
+  const isLive = c.status === "live";
+  const hasLink = Boolean(c.live);
   return (
-    <article className="group relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-5 md:p-7 overflow-hidden flex flex-col">
+    <article className="group relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-5 md:p-7 flex flex-col">
       <div className="mb-5">
         <Preview
           live={c.live}
           image={c.image}
           title={c.name}
-          note={isLive ? undefined : "Built · not yet public"}
+          note={hasLink ? undefined : isLive ? "Live on Vercel" : "Built · not yet public"}
         />
       </div>
 
       <div className="flex items-start justify-between gap-4 mb-1">
         <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight">
-          {isLive ? (
+          {hasLink ? (
             <a
               href={c.live}
               target="_blank"
@@ -59,7 +60,7 @@ function Card({ c }: { c: Client }) {
       </ul>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        {isLive && (
+        {hasLink && (
           <a
             href={c.live}
             target="_blank"
