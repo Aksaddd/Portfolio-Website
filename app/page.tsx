@@ -1,6 +1,8 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Companies from "@/components/Companies";
+import Team from "@/components/Team";
 import Stack from "@/components/Stack";
 import Projects from "@/components/Projects";
 import Portal from "@/components/Portal";
@@ -13,6 +15,8 @@ export default function Page() {
       <Nav />
       <Hero />
       <About />
+      <Companies />
+      <Team />
       <Stack />
       <Projects />
       <Portal />

@@ -27,10 +27,15 @@ components/
   Nav.tsx           # Scroll-aware top nav
   Hero.tsx          # Full-viewport video hero w/ Musashi quote
   About.tsx         # Flow-state philosophy
+  Companies.tsx     # Eureka Learning + Eureka Business Solutions
+  Team.tsx          # Meet the Team (renders data/team.ts)
   Stack.tsx         # Languages / frameworks / infra / AI tooling
   Projects.tsx      # Featured + more-work grid
   Contact.tsx       # Email + GitHub
+data/
+  team.ts           # Team members: edit here to add/remove people
 public/
+  team/             # Team headshots (referenced from data/team.ts)
   hero.mp4          # Hero background video
 ```
 

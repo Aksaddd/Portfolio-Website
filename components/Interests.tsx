@@ -59,7 +59,7 @@ export default function Interests() {
       <div className="mx-auto max-w-6xl relative z-10">
         <div className="flex items-center gap-4 mb-10">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            05 — Interests
+            07 — Interests
           </span>
           <div className="hairline flex-1" />
         </div>

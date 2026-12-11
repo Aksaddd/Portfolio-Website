@@ -118,7 +118,7 @@ export default function Portal() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center gap-4 mb-10">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            04 — Live Portal
+            06 — Live Portal
           </span>
           <div className="hairline flex-1" />
         </div>

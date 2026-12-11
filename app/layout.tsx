@@ -4,11 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Aksad Hossain — Portfolio",
   description:
-    "Aksad Hossain — full-stack engineer. Projects in AI-assisted ed-tech, full-stack web, and systems design.",
+    "Aksad Hossain — founder of Eureka Learning and Eureka Business Solutions. Full-stack engineer building AI-assisted learning and helping local businesses put AI to work.",
   openGraph: {
     title: "Aksad Hossain — Portfolio",
     description:
-      "Full-stack engineer. Quant-Review (AI ed-tech), Ensō no Sato, and more.",
+      "Founder of Eureka Learning and Eureka Business Solutions.",
     type: "website",
   },
 };

@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center gap-4 mb-12">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            04 — Contact
+            08 — Contact
           </span>
           <div className="hairline flex-1" />
         </div>
@@ -27,9 +27,9 @@ export default function Contact() {
           <span className="italic text-moss-200">intent</span>.
         </h2>
         <p className="text-ink-muted max-w-xl text-base md:text-lg leading-relaxed mb-12">
-          Open to full-stack roles, AI-product work, and collaborations with
-          founders who care about craft. Reach out — the best conversations
-          start simple.
+          Local business owner curious what AI can actually do for you? Let&rsquo;s
+          sit down with your real workflow. Also open to full-stack roles,
+          AI-product work, and founders who care about craft.
         </p>
 
         <ul className="divide-y divide-moss-800/70 border-y border-moss-800/70">

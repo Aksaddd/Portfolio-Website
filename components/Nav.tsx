@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "#about", label: "About" },
-  { href: "#stack", label: "Stack" },
+  { href: "#companies", label: "Companies" },
+  { href: "#team", label: "Team" },
   { href: "#work", label: "Work" },
   { href: "#portal", label: "Portal" },
   { href: "#interests", label: "Interests" },
@@ -36,7 +37,7 @@ export default function Nav() {
         >
           Aksad<span className="text-moss-300">.</span>
         </a>
-        <ul className="flex items-center gap-6 md:gap-9 text-sm">
+        <ul className="flex items-center gap-4 md:gap-8 text-xs md:text-sm overflow-x-auto whitespace-nowrap ml-6 [scrollbar-width:none]">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
