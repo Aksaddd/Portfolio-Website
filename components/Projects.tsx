@@ -36,12 +36,13 @@ const FEATURED: Project[] = [
     title: "Ensō no Sato",
     subtitle: "Luxury minimalist site for a Japanese omakase & izakaya",
     blurb:
-      "A quiet, considered public site with a full content-managed back office. The landing page greets in four languages over a video backdrop; the admin portal gives staff control of the menu, gallery, and hours without touching code.",
+      "A quiet, considered public site with a full content-managed back office. The landing page greets in four languages over a video backdrop; the admin portal gives staff control of the menu, gallery, and hours without touching code. Beyond the build, we provided SEO and Google Ads services to bring in diners.",
     bullets: [
       "Elegant video-backed landing with rotating multilingual 'Coming Soon' (EN / KR / ZH / JP)",
       "Secure admin portal with bcrypt auth for menu, gallery, and hours management",
       "Dynamic menu and gallery pulled from MongoDB Atlas; images served via Cloudinary",
       "Serverless deployment on Vercel: one code path, reliable across regions",
+      "SEO and Google Ads: search-ready pages and paid campaigns to grow reservations",
     ],
     tech: [
       "HTML/CSS/JS",

@@ -46,13 +46,13 @@ export const CLIENTS: Client[] = [
   {
     name: "Ensō no Sato",
     blurb:
-      "Luxury minimalist site for a Japanese omakase & izakaya, with a staff admin portal for menu, gallery, and hours.",
+      "Luxury minimalist site for a Japanese omakase & izakaya, with a staff admin portal for menu, gallery, and hours. We also ran its SEO and Google Ads.",
     industry: "Food & Hospitality",
     status: "live",
     live: "https://www.ensonosato.com/",
     image: "/previews/enso-no-sato.webp",
     repo: "https://github.com/Aksaddd/enso-no-sato",
-    tags: ["Node.js", "MongoDB", "Admin CMS"],
+    tags: ["Node.js", "MongoDB", "Admin CMS", "SEO", "Google Ads"],
   },
   {
     name: "Neighborhood Solar Experts",
