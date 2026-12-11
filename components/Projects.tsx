@@ -193,10 +193,10 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* More work strip */}
+        {/* Early Works strip */}
         <div className="mt-20">
           <h4 className="font-serif text-2xl md:text-3xl text-ink mb-2">
-            More work
+            Early Works
           </h4>
           <p className="text-ink-muted text-sm mb-8 max-w-xl">
             An earlier AI product, and a desktop tool.
