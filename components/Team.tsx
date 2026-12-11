@@ -51,7 +51,7 @@ export default function Team() {
             Meet the <span className="italic text-moss-200">team</span>.
           </h2>
           <p className="mt-4 text-ink-muted text-sm md:text-base leading-relaxed">
-            The people behind Eureka Learning, Eureka Business Solutions, and Flow Productions.
+            The people behind Eureka Learning and Eureka Business Solutions.
           </p>
         </div>
 
