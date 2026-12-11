@@ -100,7 +100,8 @@ export const CLIENTS: Client[] = [
     industry: "Retail",
     location: "Jamaica, Queens",
     status: "live",
-    // TODO: add the real Vercel URL to restore the live preview and "Open site".
+    // Its only deployment (per the repo's GitHub deployment record) is GitHub Pages.
+    live: "https://aksaddd.github.io/exclusive-sneakers/",
     repo: "https://github.com/Aksaddd/exclusive-sneakers",
     image: "/previews/exclusive-sneakers.webp",
     tags: ["HTML/CSS", "Retail", "Consignment"],
