@@ -210,7 +210,7 @@ export default function Companies() {
         <div className="mb-12 max-w-3xl">
           <h2 className="font-serif text-4xl md:text-6xl text-ink leading-[1.08]">
             Two companies,{" "}
-            <span className="italic text-forest">one craft</span>.
+            <span className="italic text-forest">One Craft</span>.
           </h2>
           <p className="mt-5 text-ink-muted text-base md:text-lg leading-relaxed">
             One teaches people to understand hard things. The other helps local
