@@ -115,6 +115,34 @@ const PILLARS: Pillar[] = [
       },
     ],
   },
+  {
+    index: "05",
+    title: "AI & Document Intelligence",
+    intro:
+      "Real businesses run on messy documents. We turn them into structured, searchable knowledge an AI can reason over without making things up.",
+    principles: [
+      {
+        name: "Parsing every format",
+        how: "PDFs, Word files, slide decks, spreadsheets, scans and photos are normalized into clean, structured text. Eureka builds each study guide from a course’s lectures, readings and slides.",
+      },
+      {
+        name: "OCR",
+        how: "Scanned pages and images go through OCR, then an alignment pass repairs broken paragraphs, tables and math. Quant-Review’s textbook pipeline runs PDF → structured curriculum this way.",
+      },
+      {
+        name: "Retrieval-augmented generation",
+        how: "Documents are chunked, embedded and indexed in pgvector. The model retrieves the relevant passages before it answers, so it works from the source instead of guessing.",
+      },
+      {
+        name: "Model routing",
+        how: "A provider-agnostic router sends each task to Claude or Gemini, trading off quality, speed and cost.",
+      },
+      {
+        name: "Containers & GPU cloud",
+        how: "Docker images keep environments identical from laptop to production; heavy OCR and embedding jobs run on cloud GPUs only while they are needed.",
+      },
+    ],
+  },
 ];
 
 const FLOW = ["Visitor", "Interface", "API", "Data", "Measurement", "Iterate"];
@@ -142,10 +170,10 @@ export default function Method() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {PILLARS.map((p) => (
+          {PILLARS.map((p, i) => (
             <article
               key={p.title}
-              className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-8 overflow-hidden"
+              className={`${i === PILLARS.length - 1 && PILLARS.length % 2 === 1 ? "md:col-span-2 " : ""}relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-8 overflow-hidden`}
             >
               <div
                 aria-hidden
@@ -159,7 +187,7 @@ export default function Method() {
               <p className="relative text-ink-muted text-sm leading-relaxed mb-6">
                 {p.intro}
               </p>
-              <dl className="relative space-y-4">
+              <dl className={`relative ${i === PILLARS.length - 1 && PILLARS.length % 2 === 1 ? "md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-4 space-y-4 md:space-y-0" : "space-y-4"}`}>
                 {p.principles.map((pr) => (
                   <div key={pr.name}>
                     <dt className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-moss-300 mb-1">
