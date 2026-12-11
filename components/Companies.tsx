@@ -184,13 +184,6 @@ function BusinessCard() {
           <span>View Client Portfolio</span>
           <span aria-hidden>↓</span>
         </a>
-        <a
-          href="#contact"
-          className="inline-flex items-center gap-2 text-ink-muted hover:text-ink transition-colors tracking-wide px-1 py-2"
-        >
-          <span>Work with us</span>
-          <span aria-hidden>→</span>
-        </a>
       </div>
     </article>
   );
