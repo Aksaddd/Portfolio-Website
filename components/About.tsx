@@ -4,7 +4,7 @@ export default function About() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center gap-4 mb-10">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            01 — About
+            About
           </span>
           <div className="hairline flex-1" />
         </div>

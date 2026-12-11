@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center gap-4 mb-12">
           <span className="font-mono text-xs tracking-[0.3em] uppercase text-moss-300">
-            07 — Contact
+            Contact
           </span>
           <div className="hairline flex-1" />
         </div>
