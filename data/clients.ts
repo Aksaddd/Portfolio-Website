@@ -5,8 +5,10 @@
  *   "live"  → deployed; card shows "Open site" and a live screenshot of `live`
  *   "built" → shipped code, not (yet) on a public domain; card uses `image`
  *
- * `image` (optional) is a path under /public. It overrides the live
- * screenshot, so set it for "built" clients, or to pin a nicer shot.
+ * `image` is a path under /public (a 1280×800 shot works best). Set it for
+ * every client: without one, live sites fall back to a third-party
+ * screenshot service that is rate-limited. Hovering a live card still loads
+ * the real site on top of the image.
  */
 
 export type Client = {
@@ -29,6 +31,7 @@ export const CLIENTS: Client[] = [
     industry: "Food & Hospitality",
     status: "live",
     live: "https://www.no1halalkitchen.com/",
+    image: "/previews/no1-halal-kitchen.webp",
     repo: "https://github.com/Aksaddd/no1-halal-kitchen",
     tags: ["HTML/CSS", "Restaurant", "Custom Domain"],
   },
@@ -39,6 +42,7 @@ export const CLIENTS: Client[] = [
     industry: "Food & Hospitality",
     status: "live",
     live: "https://www.ensonosato.com/",
+    image: "/previews/enso-no-sato.webp",
     repo: "https://github.com/Aksaddd/enso-no-sato",
     tags: ["Node.js", "MongoDB", "Admin CMS"],
   },
@@ -49,6 +53,7 @@ export const CLIENTS: Client[] = [
     industry: "Energy",
     status: "live",
     live: "https://neighborhoodsolarexpert.energy/",
+    image: "/previews/neighborhood-solar.webp",
     repo: "https://github.com/Aksaddd/neighborhood-solar-experts",
     tags: ["JavaScript", "Lead-gen", "Custom Domain"],
   },
@@ -59,6 +64,7 @@ export const CLIENTS: Client[] = [
     industry: "Fitness",
     status: "live",
     live: "https://bodhi-fitness-website.vercel.app/",
+    image: "/previews/bodhi-fitness.webp",
     repo: "https://github.com/Aksaddd/bodhi-fitness-website",
     tags: ["HTML/CSS", "Small-business"],
   },
@@ -69,6 +75,7 @@ export const CLIENTS: Client[] = [
     industry: "Food & Hospitality",
     status: "live",
     live: "https://akza-bbq.vercel.app/",
+    image: "/previews/akza-bbq.webp",
     repo: "https://github.com/Aksaddd/Akza-BBQ",
     tags: ["HTML/CSS", "Restaurant"],
   },
@@ -80,6 +87,7 @@ export const CLIENTS: Client[] = [
     location: "Sololá, Guatemala",
     status: "live",
     live: "https://muebleria-jenny-yax.vercel.app/",
+    image: "/previews/muebleria-jenny-yax.webp",
     repo: "https://github.com/Aksaddd/muebleria-jenny-yax",
     tags: ["Next.js", "Supabase", "Bilingual"],
   },
@@ -89,7 +97,8 @@ export const CLIENTS: Client[] = [
       "Storefront site for a premium sneaker consignment shop — inventory showcase, consignment info, and in-store photography.",
     industry: "Retail",
     location: "Jamaica, Queens",
-    status: "built",
+    status: "live",
+    live: "https://exclusive-sneakers.vercel.app/",
     repo: "https://github.com/Aksaddd/exclusive-sneakers",
     image: "/previews/exclusive-sneakers.webp",
     tags: ["HTML/CSS", "Retail", "Consignment"],
@@ -100,7 +109,8 @@ export const CLIENTS: Client[] = [
       "Site for a walk-in barbershop — services menu with photos, video walkthrough of the shop, and a booking-ready layout.",
     industry: "Personal Care",
     location: "Jamaica, Queens",
-    status: "built",
+    status: "live",
+    live: "https://majestic-barbershop.vercel.app/",
     repo: "https://github.com/Aksaddd/majestic-barbershop",
     image: "/previews/majestic-barbershop.webp",
     tags: ["React", "Vite", "Barbershop"],
@@ -110,7 +120,8 @@ export const CLIENTS: Client[] = [
     blurb:
       "Storefront for two self-published Test-cricket reference books by statistician Ramnarine “Shako” Sambhudat, with forewords by Lance Gibbs.",
     industry: "Publishing",
-    status: "built",
+    status: "live",
+    live: "https://cricket-website.vercel.app/",
     repo: "https://github.com/Aksaddd/cricket_website",
     image: "/previews/shako-cricket.webp",
     tags: ["HTML/CSS", "E-commerce", "Author"],
@@ -120,24 +131,13 @@ export const CLIENTS: Client[] = [
     blurb:
       "B2B ordering platform for a wholesale fruit distributor — graded batches, live availability, cart and orders for restaurants and grocers, plus an admin dashboard.",
     industry: "Wholesale",
-    status: "built",
+    status: "live",
+    live: "https://engp-item-list.vercel.app/",
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
     tags: ["Next.js", "Prisma", "B2B Ordering"],
   },
-  {
-    name: "Ratty Run Club",
-    blurb:
-      "Community run-club microsite with event schedule, roster, and social links. Built light and fast so it loads on the trail.",
-    industry: "Community",
-    status: "live",
-    live: "https://rattyrunclub.vercel.app/",
-    repo: "https://github.com/Aksaddd/rattyrunclub",
-    tags: ["TypeScript", "Community"],
-  },
 ];
 
-export const BUSINESS_COUNT = CLIENTS.filter((c) => c.industry !== "Community").length;
+export const BUSINESS_COUNT = CLIENTS.length;
 export const LIVE_COUNT = CLIENTS.filter((c) => c.status === "live").length;
-export const INDUSTRIES = Array.from(
-  new Set(CLIENTS.filter((c) => c.industry !== "Community").map((c) => c.industry)),
-);
+export const INDUSTRIES = Array.from(new Set(CLIENTS.map((c) => c.industry)));

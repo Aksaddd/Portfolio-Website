@@ -15,7 +15,20 @@ function Card({ c }: { c: Client }) {
       </div>
 
       <div className="flex items-start justify-between gap-4 mb-1">
-        <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight">{c.name}</h3>
+        <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight">
+          {isLive ? (
+            <a
+              href={c.live}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-moss-200 transition-colors"
+            >
+              {c.name}
+            </a>
+          ) : (
+            c.name
+          )}
+        </h3>
         <span
           className={`shrink-0 mt-1 font-mono text-[0.65rem] tracking-[0.2em] uppercase rounded-full px-2.5 py-1 border ${
             isLive

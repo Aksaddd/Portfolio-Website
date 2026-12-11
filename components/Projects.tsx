@@ -61,6 +61,7 @@ const FEATURED: Project[] = [
     ],
     repo: "https://github.com/Aksaddd/enso-no-sato",
     live: "https://www.ensonosato.com/",
+    image: "/previews/enso-no-sato.webp",
   },
 ];
 

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 type Props = {
   live?: string;
   image?: string;
@@ -7,14 +11,18 @@ type Props = {
   note?: string;
 };
 
+// The live site is rendered at this desktop viewport, then scaled down to fit.
+const VIEW_W = 1280;
+const VIEW_H = 800;
+
 function microlinkUrl(live: string) {
   const params = new URLSearchParams({
     url: live,
     screenshot: "true",
     meta: "false",
     embed: "screenshot.url",
-    "viewport.width": "1280",
-    "viewport.height": "800",
+    "viewport.width": String(VIEW_W),
+    "viewport.height": String(VIEW_H),
     "viewport.deviceScaleFactor": "1",
     waitUntil: "networkidle0",
   });
@@ -30,31 +38,109 @@ function prettyHost(url?: string) {
   }
 }
 
+/**
+ * Whether live frames may play: not for visitors who ask for reduced motion
+ * or reduced data. They keep the static screenshot.
+ */
+function useCanPlay() {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const update = () => setOk(mq.matches && !saveData);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return ok;
+}
+
+/**
+ * True while the element is on screen or close to it. The frame loads as a
+ * card nears the viewport and unloads once it is well past, so only a few
+ * live sites run at any time.
+ */
+function useNearViewport(ref: React.RefObject<HTMLElement>) {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), {
+      rootMargin: "300px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return near;
+}
+
 export default function Preview({ live, image, title, tint, note }: Props) {
   const src = image ?? (live ? microlinkUrl(live) : null);
+  const canPlay = useCanPlay() && Boolean(live);
+
+  const [imgFailed, setImgFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [scale, setScale] = useState(0.25);
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  // Keep the 1280px-wide live frame scaled to the window's current width.
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / VIEW_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const near = useNearViewport(viewportRef);
+  const showFrame = canPlay && near;
+
+  // A frame that unloads must fade in again when it comes back.
+  useEffect(() => {
+    if (!showFrame) setLoaded(false);
+  }, [showFrame]);
+
+  const Root = live ? "a" : "div";
+  const rootProps = live
+    ? {
+        href: live,
+        target: "_blank",
+        rel: "noreferrer noopener",
+        "aria-label": `Open ${title} in a new tab`,
+      }
+    : {};
 
   return (
-    <div className="relative w-full overflow-hidden rounded-lg border border-moss-700/60 bg-moss-950/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]">
+    <Root
+      {...rootProps}
+      className="group/preview relative z-0 block w-full overflow-hidden rounded-lg border border-moss-700/60 bg-moss-950/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,border-color] duration-500 ease-out will-change-transform hover:z-20 hover:scale-[1.06] hover:border-moss-400/60 hover:shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85)] motion-reduce:transition-none motion-reduce:hover:scale-100"
+    >
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-3 py-2 border-b border-moss-800/80 bg-moss-900/70">
-        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90" />
-        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90" />
-        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90" />
+        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90 transition-colors group-hover/preview:bg-[#e0625a]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90 transition-colors group-hover/preview:bg-[#e3b341]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-moss-700/90 transition-colors group-hover/preview:bg-[#5fbf6a]" />
         <div className="ml-3 flex-1 min-w-0">
           <div className="truncate rounded-md bg-moss-950/80 border border-moss-800/80 px-2.5 py-1 font-mono text-[0.65rem] md:text-xs text-moss-200/80">
             {live ?? note ?? prettyHost(live)}
           </div>
         </div>
+        {showFrame && !loaded && (
+          <span className="ml-2 font-mono text-[0.6rem] tracking-[0.2em] uppercase text-moss-300/80 animate-pulse">
+            Loading
+          </span>
+        )}
       </div>
 
-      {/* Screenshot or placeholder */}
-      <div className="relative aspect-[16/10] w-full">
-        {src ? (
+      {/* Screenshot or placeholder, with the live site playing on top once it loads */}
+      <div ref={viewportRef} className="relative aspect-[16/10] w-full overflow-hidden">
+        {src && !imgFailed ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={src}
             alt={`${title} — live preview`}
             loading="lazy"
+            onError={() => setImgFailed(true)}
             className="h-full w-full object-cover object-top"
           />
         ) : (
@@ -70,24 +156,39 @@ export default function Preview({ live, image, title, tint, note }: Props) {
               <p className="font-mono text-[0.65rem] tracking-[0.3em] uppercase text-moss-300 mb-2">
                 Preview
               </p>
-              <p className="font-serif italic text-xl md:text-2xl text-ink/80">
-                {title}
+              <p className="font-serif italic text-xl md:text-2xl text-ink/80">{title}</p>
+              <p className="mt-3 text-xs text-ink-muted">
+                {note ?? (live ? "Click to open the live site" : "Coming online soon.")}
               </p>
-              <p className="mt-3 text-xs text-ink-muted">{note ?? "Coming online soon."}</p>
             </div>
           </div>
+        )}
+
+        {showFrame && (
+          <iframe
+            src={live}
+            title={`${title} — live site`}
+            aria-hidden
+            tabIndex={-1}
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin"
+            onLoad={() => setLoaded(true)}
+            className={`pointer-events-none absolute left-0 top-0 origin-top-left border-0 bg-moss-950 transition-opacity duration-500 ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ width: VIEW_W, height: VIEW_H, transform: `scale(${scale})` }}
+          />
         )}
 
         {/* Inner subtle gradient for depth */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover/preview:opacity-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(5,10,7,0) 70%, rgba(5,10,7,0.35) 100%)",
+            background: "linear-gradient(180deg, rgba(5,10,7,0) 70%, rgba(5,10,7,0.35) 100%)",
           }}
         />
       </div>
-    </div>
+    </Root>
   );
 }

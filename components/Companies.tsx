@@ -1,7 +1,8 @@
 import Preview from "./Preview";
 import { BUSINESS_COUNT, INDUSTRIES, LIVE_COUNT } from "@/data/clients";
+import { COURSES, LIBRARY_SIZE, SCHOOLS } from "@/data/eureka";
 
-const EUREKA_LEARNING_URL = "https://eureka-ivory-five.vercel.app/";
+const EUREKA_LEARNING_URL = "https://eureka.it.com/";
 
 const BUSINESS_PILLARS: { title: string; body: string }[] = [
   {
@@ -45,13 +46,63 @@ function LearningCard() {
       <p className="mt-2 text-ink-muted italic">Understanding takes time.</p>
 
       <p className="mt-6 text-ink/90 leading-relaxed">
-        A smarter way to study. Eureka is a library of classes built around
-        how understanding actually forms — spaced practice, committing to an
-        approach before the hint, and an AI tutor that asks before it tells.
+        A smarter way to study. We work with students across New York&rsquo;s
+        colleges to turn their actual courses — the lectures, the assigned
+        readings, the professor&rsquo;s slides — into study guides: Read &amp;
+        Learn chapters, drills, and mock exams, in a library of{" "}
+        {LIBRARY_SIZE} classes and books.
       </p>
 
+      <div className="mt-6">
+        <p className="font-mono text-[0.62rem] tracking-[0.25em] uppercase text-moss-300 mb-2">
+          Colleges we&rsquo;ve worked with
+        </p>
+        <ul className="flex flex-wrap gap-1.5">
+          {SCHOOLS.map((s) => (
+            <li
+              key={s.name}
+              title={s.name}
+              className="text-xs tracking-wide text-ink border border-moss-600/60 bg-moss-800/30 rounded-full px-3 py-1"
+            >
+              {s.short}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-6">
+        <p className="font-mono text-[0.62rem] tracking-[0.25em] uppercase text-moss-300 mb-2">
+          Course study guides
+        </p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 border-t border-moss-800/60">
+          {COURSES.map((c) => (
+            <li
+              key={c.code}
+              className="flex items-baseline gap-3 py-2 border-b border-moss-800/60"
+            >
+              <span className="font-mono text-[0.68rem] text-moss-200 w-[5.5rem] shrink-0">
+                {c.code}
+              </span>
+              <span className="text-sm text-ink-muted leading-snug">
+                {c.title}
+                <span className="block text-[0.7rem] text-moss-300/70">
+                  {SCHOOLS.find((s) => s.name === c.school)?.short ?? c.school}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-ink-muted">
+          Plus free GED prep: 28 full-length mock exams across all four tests.
+        </p>
+      </div>
+
       <div className="mt-8">
-        <Preview live={EUREKA_LEARNING_URL} title="Eureka Learning" />
+        <Preview
+          live={EUREKA_LEARNING_URL}
+          image="/previews/eureka-learning.webp"
+          title="Eureka Learning"
+        />
       </div>
 
       <div className="mt-8 flex flex-wrap gap-4 text-sm">
