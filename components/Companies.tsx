@@ -1,5 +1,5 @@
 import Preview from "./Preview";
-import { BUSINESS_COUNT, INDUSTRIES, LIVE_COUNT } from "@/data/clients";
+import { BUSINESS_COUNT, CLIENTS, INDUSTRIES, LIVE_COUNT } from "@/data/clients";
 import { COURSES, LIBRARY_SIZE, SCHOOLS } from "@/data/eureka";
 
 const EUREKA_LEARNING_URL = "https://eureka.it.com/";
@@ -127,6 +127,55 @@ function LearningCard() {
   );
 }
 
+/**
+ * A look-don't-touch wall of every client site: a small browser window with a
+ * thumbnail per site. Nothing in it is clickable, so the way in is the
+ * View Client Portfolio button right below it.
+ */
+function ClientWall() {
+  const sites = CLIENTS.filter((c) => c.image);
+  return (
+    <div
+      role="img"
+      aria-label={`Previews of ${sites.length} client sites`}
+      className="mt-8 select-none pointer-events-none rounded-lg border border-moss-800/70 bg-moss-950/60 overflow-hidden"
+    >
+      {/* window chrome */}
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-moss-800/70 bg-moss-900/50">
+        <span className="h-2 w-2 rounded-full bg-moss-700" />
+        <span className="h-2 w-2 rounded-full bg-moss-700" />
+        <span className="h-2 w-2 rounded-full bg-moss-700" />
+        <span className="ml-2 font-mono text-[0.6rem] tracking-[0.2em] uppercase text-moss-300">
+          Client sites
+        </span>
+        <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[0.6rem] tracking-[0.2em] uppercase text-moss-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-moss-300 animate-pulse" />
+          {LIVE_COUNT} live
+        </span>
+      </div>
+
+      <ul className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-2">
+        {sites.map((c) => (
+          <li key={c.name} className="min-w-0">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] border border-moss-800/70 bg-moss-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={c.image}
+                alt=""
+                loading="lazy"
+                draggable={false}
+                className="h-full w-full object-cover object-top"
+              />
+              <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-moss-300 ring-2 ring-black/40" />
+            </div>
+            <p className="mt-1 truncate text-[0.62rem] leading-tight text-ink-muted">{c.name}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function BusinessCard() {
   return (
     <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 flex flex-col">
@@ -176,7 +225,9 @@ function BusinessCard() {
         ))}
       </dl>
 
-      <div className="mt-8 flex flex-wrap gap-4 text-sm">
+      <ClientWall />
+
+      <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
         <a
           href="#clients"
           className="flow-btn inline-flex items-center gap-2 rounded-full text-ink px-4 py-2 tracking-wide transition-colors"

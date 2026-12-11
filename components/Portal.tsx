@@ -61,19 +61,10 @@ function Card({ c }: { c: Client }) {
         ))}
       </ul>
 
-      <div className="flex flex-wrap gap-4 text-sm">
-        {hasLink && (
-          <a
-            href={c.live}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="flow-btn inline-flex items-center gap-2 rounded-full text-ink px-4 py-2 tracking-wide transition-colors"
-          >
-            <span>Open site</span>
-            <span aria-hidden>↗</span>
-          </a>
-        )}
-        {c.repo && (
+      {/* The preview window and the name both open the live site, so the only
+          extra action is the code. */}
+      {c.repo && (
+        <div className="flex flex-wrap gap-4 text-sm">
           <a
             href={c.repo}
             target="_blank"
@@ -83,8 +74,8 @@ function Card({ c }: { c: Client }) {
             <span>View code</span>
             <span aria-hidden>→</span>
           </a>
-        )}
-      </div>
+        </div>
+      )}
     </article>
   );
 }
