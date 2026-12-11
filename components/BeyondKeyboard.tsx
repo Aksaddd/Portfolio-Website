@@ -87,7 +87,7 @@ function Games() {
 /**
  * The founder's life outside work, opened from the "Beyond the Keyboard"
  * button on his team card. Same footprint as a team card; tabs switch
- * between Training (with Zero) and Games (with Blaziken).
+ * between Training (with Blaziken) and Games (with Zero).
  */
 export default function BeyondKeyboard({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("training");
@@ -98,7 +98,7 @@ export default function BeyondKeyboard({ onClose }: { onClose: () => void }) {
       className="relative h-full overflow-hidden border border-moss-800/70 bg-moss-900/30 rounded-xl p-6 md:p-7 flex flex-col animate-fade-in"
     >
       {/* Sprite in the top-right corner, matching the open tab */}
-      {tab === "training" ? (
+      {tab === "games" ? (
         <img
           key="zero"
           src="/sprites/zero.webp"
@@ -112,7 +112,7 @@ export default function BeyondKeyboard({ onClose }: { onClose: () => void }) {
           src="/sprites/blaziken.webp"
           alt=""
           aria-hidden
-          className="pixelated pointer-events-none absolute right-5 top-4 h-16 w-auto"
+          className="pixelated pointer-events-none absolute right-3 top-3 h-24 sm:h-28 w-auto"
         />
       )}
 

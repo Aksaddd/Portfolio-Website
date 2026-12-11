@@ -101,16 +101,15 @@ export default function Team() {
                       onClick={() => setBeyondOpen((o) => !o)}
                       aria-expanded={beyondOpen}
                       aria-controls="beyond-the-keyboard"
-                      className={`mt-5 self-start inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm tracking-wide transition-colors ${
-                        beyondOpen
-                          ? "border-moss-500 bg-moss-800/70 text-ink"
-                          : "border-moss-700/70 text-moss-200 hover:border-moss-500 hover:text-ink"
+                      aria-label="Learn more: Aksad beyond the keyboard"
+                      className={`flow-btn mt-5 self-start inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm tracking-wide transition-colors ${
+                        beyondOpen ? "is-open text-ink" : "text-moss-200 hover:text-ink"
                       }`}
                     >
-                      Beyond the Keyboard
+                      Learn more
                       <span
                         aria-hidden
-                        className={`transition-transform ${beyondOpen ? "rotate-90" : ""}`}
+                        className={`flow-arrow inline-block transition-transform ${beyondOpen ? "rotate-90" : ""}`}
                       >
                         →
                       </span>

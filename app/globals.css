@@ -80,3 +80,57 @@ html { scroll-behavior: smooth; }
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
 }
+
+/* "Learn more" on the founder card: a ribbon of green light flows around
+   the pill's border, and the arrow drifts forward, like a current. */
+@property --flow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.flow-btn {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(11, 42, 23, 0.85), rgba(11, 42, 23, 0.85)) padding-box,
+    conic-gradient(
+        from var(--flow-angle),
+        rgba(54, 115, 70, 0.35) 0deg,
+        rgba(141, 187, 152, 0.95) 60deg,
+        rgba(54, 115, 70, 0.35) 140deg,
+        rgba(54, 115, 70, 0.35) 360deg
+      )
+      border-box;
+  animation: flow-around 4.5s linear infinite;
+}
+.flow-btn:hover,
+.flow-btn.is-open {
+  animation-duration: 2.2s;
+  background:
+    linear-gradient(rgba(16, 55, 31, 0.95), rgba(16, 55, 31, 0.95)) padding-box,
+    conic-gradient(
+        from var(--flow-angle),
+        rgba(54, 115, 70, 0.5) 0deg,
+        rgba(188, 214, 194, 1) 60deg,
+        rgba(54, 115, 70, 0.5) 140deg,
+        rgba(54, 115, 70, 0.5) 360deg
+      )
+      border-box;
+}
+.flow-btn:not(.is-open) .flow-arrow {
+  animation: flow-drift 2.4s ease-in-out infinite;
+}
+@keyframes flow-around {
+  to {
+    --flow-angle: 360deg;
+  }
+}
+@keyframes flow-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-btn,
+  .flow-btn .flow-arrow {
+    animation: none !important;
+  }
+}
