@@ -57,13 +57,13 @@ export default function Backdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(130% 85% at 50% 45%, rgba(4,23,11,0) 0%, rgba(4,23,11,0.08) 55%, rgba(4,23,11,0.55) 100%), linear-gradient(180deg, rgba(7,32,17,0.15) 0%, rgba(7,32,17,0.05) 40%, rgba(4,23,11,0.45) 100%)",
+            "radial-gradient(130% 85% at 50% 45%, rgba(5,10,7,0) 0%, rgba(5,10,7,0.08) 55%, rgba(5,10,7,0.55) 100%), linear-gradient(180deg, rgba(10,20,14,0.15) 0%, rgba(10,20,14,0.05) 40%, rgba(5,10,7,0.45) 100%)",
         }}
       />
       <div
         className="absolute inset-0 mix-blend-multiply opacity-40"
         style={{
-          background: "linear-gradient(180deg, rgba(16,55,31,0.2) 0%, rgba(11,42,23,0.3) 100%)",
+          background: "linear-gradient(180deg, rgba(26,46,35,0.2) 0%, rgba(18,32,24,0.3) 100%)",
         }}
       />
 
@@ -73,7 +73,7 @@ export default function Backdrop() {
       {/* Readability scrim: fades in as you scroll past the hero */}
       <div
         ref={scrimRef}
-        className="absolute inset-0 bg-moss-950"
+        className="absolute inset-0 bg-[#050a07]"
         style={{ opacity: 0 }}
       />
     </div>
