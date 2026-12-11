@@ -20,7 +20,13 @@ export type Client = {
   live?: string;
   repo?: string;
   image?: string;
-  /** Looping muted video shown in the window when there's no live link to embed. */
+  /**
+   * Set for sites that refuse to be shown inside another page (Vercel's
+   * per-deployment URLs do): the window shows `image`/`video` instead of a
+   * blank frame. Clicking still opens the site.
+   */
+  noEmbed?: boolean;
+  /** Looping muted video shown in the window instead of embedding the live site. */
   video?: string;
   tags: string[];
 };
@@ -115,6 +121,7 @@ export const CLIENTS: Client[] = [
     status: "live",
     // Production deployment URL, from the repo's GitHub deployment record.
     live: "https://majestic-barbershop-bksmvmivu-aksaddds-projects.vercel.app/",
+    noEmbed: true,
     repo: "https://github.com/Aksaddd/majestic-barbershop",
     image: "/previews/majestic-barbershop.webp",
     video: "/previews/majestic-barbershop.mp4",
@@ -139,6 +146,9 @@ export const CLIENTS: Client[] = [
     status: "live",
     // Latest production deployment URL, from the repo's GitHub deployment record.
     live: "https://engp-item-list-yh9yyff18-aksaddds-projects.vercel.app/",
+    noEmbed: true,
+    // Rendered locally from the repo with its seed data.
+    image: "/previews/engp.webp",
     repo: "https://github.com/Aksaddd/ENGP_ITEM_LIST",
     tags: ["Next.js", "Prisma", "B2B Ordering"],
   },

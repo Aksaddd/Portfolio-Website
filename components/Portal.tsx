@@ -11,6 +11,7 @@ function Card({ c }: { c: Client }) {
           live={c.live}
           image={c.image}
           video={c.video}
+          noEmbed={c.noEmbed}
           title={c.name}
           note={hasLink ? undefined : isLive ? "Live on Vercel" : "Built · not yet public"}
         />

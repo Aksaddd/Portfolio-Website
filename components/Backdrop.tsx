@@ -38,6 +38,9 @@ export default function Backdrop() {
       <video
         className="absolute inset-0 h-full w-full object-cover"
         src="/hero.mp4"
+        // First frame, shown instantly so the page never sits on black while the video loads.
+        // The clip itself is a seamless loop: its sunset dissolves back into the city.
+        poster="/hero-poster.jpg"
         autoPlay
         muted
         loop

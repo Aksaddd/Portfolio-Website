@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 type Props = {
   live?: string;
   image?: string;
+  /** Don't embed `live` (it refuses framing); show the image/video instead. */
+  noEmbed?: boolean;
   /** Looping muted video to play in the window (used when there's no live site to embed). */
   video?: string;
   title: string;
@@ -106,7 +108,7 @@ function useNearViewport(ref: React.RefObject<HTMLElement>) {
   return near;
 }
 
-export default function Preview({ live, image, video, title, tint, note }: Props) {
+export default function Preview({ live, image, video, title, tint, note, noEmbed }: Props) {
   const src = image ?? (live ? microlinkUrl(live) : null);
   const motionOk = useCanPlay();
   const canPlay = motionOk && Boolean(live);
@@ -155,7 +157,9 @@ export default function Preview({ live, image, video, title, tint, note }: Props
   }, []);
 
   const near = useNearViewport(viewportRef);
-  const showFrame = canPlay && near;
+  // A provided video plays instead of embedding the live site (embeds of
+  // login-protected or frame-blocking deployments render blank).
+  const showFrame = canPlay && near && !video && !noEmbed;
 
   // A frame that unloads must fade in again when it comes back.
   useEffect(() => {
