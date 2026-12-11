@@ -13,10 +13,10 @@ export default function About() {
           When it comes to interacting with the world around you, I believe the
           purest form of interaction is to commit yourself to a task until you
           enter a state of{" "}
-          <span className="italic text-moss-200">flow</span>
+          <span className="italic text-forest">flow</span>
           {" "}— a domain where the restraints of daily life seem to evaporate,
           only leaving room for{" "}
-          <span className="italic text-moss-200">excellence</span>.
+          <span className="italic text-forest">excellence</span>.
         </p>
       </div>
     </section>

@@ -54,42 +54,6 @@ const CARD =
   "border border-moss-800/70 bg-moss-900/40 hover:bg-moss-900/60 backdrop-blur-sm transition-colors rounded-xl p-6";
 
 /**
- * Zero (Mega Man Zero) and Blaziken (Pokémon) squaring off on a shared floor
- * line — a nod to the two games in the Games card.
- */
-function FaceOff() {
-  return (
-    <div aria-hidden className="relative mt-14 md:mt-16 select-none">
-      <div className="relative flex items-end justify-between px-2 md:px-10">
-        <div className="relative">
-          <img
-            src="/sprites/zero.webp"
-            alt=""
-            loading="lazy"
-            className="pixelated h-32 md:h-44 w-auto"
-          />
-          {/* contact shadow */}
-          <span className="absolute -bottom-1 left-[12%] h-2 w-[45%] rounded-[50%] bg-black/50 blur-[3px]" />
-        </div>
-
-        <div className="relative">
-          {/* Trimmed to the sprite, so its feet sit on the floor line; sized to match Zero */}
-          <img
-            src="/sprites/blaziken.webp"
-            alt=""
-            loading="lazy"
-            className="pixelated h-24 md:h-32 w-auto"
-          />
-          <span className="absolute -bottom-1 left-[18%] h-2 w-[64%] rounded-[50%] bg-black/50 blur-[3px]" />
-        </div>
-      </div>
-      {/* the floor they stand on */}
-      <div className="h-px bg-gradient-to-r from-transparent via-moss-500/50 to-transparent" />
-    </div>
-  );
-}
-
-/**
  * Off-the-clock profile for the founder, shown in Meet the Team under his card.
  */
 export default function FounderProfile() {
@@ -107,7 +71,15 @@ export default function FounderProfile() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
         {/* Training */}
-        <div className={CARD}>
+        <div className={`${CARD} relative`}>
+          {/* Zero stands on the top-right corner; mirrored because he stands at the left of his wide frame */}
+          <img
+            src="/sprites/zero.webp"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="pixelated pointer-events-none absolute right-1 top-14 -translate-y-full -scale-x-100 h-36 md:h-40 w-auto"
+          />
           <div className="flex items-center gap-3 mb-5 text-moss-200">
             <DumbbellIcon />
             <h3 className="font-serif text-xl text-ink">Training</h3>
@@ -128,7 +100,15 @@ export default function FounderProfile() {
         </div>
 
         {/* Games */}
-        <div className={CARD}>
+        <div className={`${CARD} relative`}>
+          {/* Blaziken stands on the card's top-right corner */}
+          <img
+            src="/sprites/blaziken.webp"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="pixelated pointer-events-none absolute right-5 top-14 -translate-y-full h-16 md:h-[72px] w-auto"
+          />
           <div className="flex items-center gap-3 mb-5">
             <img
               src={ZED_ICON}
@@ -167,11 +147,11 @@ export default function FounderProfile() {
       </div>
 
       {/* Reading: every book in the Eureka library */}
-      <div className={`${CARD} mt-5 md:mt-6`}>
+      <div className={`${CARD} mt-5 md:mt-6 md:w-fit max-w-full !p-5`}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-5">
           <div className="flex items-center gap-3">
-            <span aria-hidden className="text-2xl leading-none">📖</span>
-            <h3 className="font-serif text-xl text-ink">Reading</h3>
+            <span aria-hidden className="text-xl leading-none">📖</span>
+            <h3 className="font-serif text-lg text-ink">Reading</h3>
           </div>
           <p className="text-sm text-ink-muted">
             {BOOKS.length} books read and built into{" "}
@@ -189,7 +169,6 @@ export default function FounderProfile() {
         <Bookcase />
       </div>
 
-      <FaceOff />
     </div>
   );
 }

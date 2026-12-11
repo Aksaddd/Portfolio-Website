@@ -48,6 +48,10 @@ export default function Backdrop() {
         preload="auto"
       />
 
+      {/* Dark veil, always on (as on Ensō no Sato): sets the video back so the
+          type reads cleanly and the footage looks crisper. */}
+      <div className="absolute inset-0 bg-black/30" />
+
       {/* Color grade: subtle dark-green wash, same as the hero always had */}
       <div
         className="absolute inset-0"

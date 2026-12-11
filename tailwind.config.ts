@@ -21,6 +21,8 @@ const config: Config = {
           900: "#072011",
           950: "#04170b",
         },
+        // Accent for the italic words in headings ("Portfolio", "one craft", ...).
+        forest: "#2f6e40",
         ink: {
           DEFAULT: "#e4efe6",
           muted: "#9dbaa4",

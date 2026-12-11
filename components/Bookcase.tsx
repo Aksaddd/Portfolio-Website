@@ -22,14 +22,14 @@ function Spine({ book }: { book: Book }) {
   const h = hash(book.title);
   // Longer titles get a thicker spine; heights vary a little, like a real shelf.
   const long = book.title.length > 22;
-  const width = long ? 40 : Math.min(34, Math.max(26, 16 + book.title.length * 0.7));
-  const height = 156 + (h % 5) * 8;
+  const width = long ? 28 : Math.min(24, Math.max(18, 11 + book.title.length * 0.5));
+  const height = 106 + (h % 5) * 6;
   const ink = luminance(a) > 0.45 ? "#1b1a17" : "#f4efe4";
 
   return (
     <li
       title={`${book.title} — ${book.author}`}
-      className="group relative shrink-0 rounded-[3px] transition-transform duration-300 ease-out hover:-translate-y-2.5"
+      className="group relative shrink-0 rounded-[3px] transition-transform duration-300 ease-out hover:-translate-y-1.5"
       style={{
         width,
         height,
@@ -39,14 +39,14 @@ function Spine({ book }: { book: Book }) {
       }}
     >
       {/* Head and tail bands, as on a cloth binding */}
-      <span className="absolute inset-x-0 top-2 h-px" style={{ background: ink, opacity: 0.35 }} />
-      <span className="absolute inset-x-0 bottom-2 h-px" style={{ background: ink, opacity: 0.35 }} />
+      <span className="absolute inset-x-0 top-1.5 h-px" style={{ background: ink, opacity: 0.35 }} />
+      <span className="absolute inset-x-0 bottom-1.5 h-px" style={{ background: ink, opacity: 0.35 }} />
       <span
-        className="absolute inset-x-0 top-4 bottom-4 flex items-center justify-center overflow-hidden"
+        className="absolute inset-x-0 top-3 bottom-3 flex items-center justify-center overflow-hidden"
         style={{ color: ink }}
       >
         <span
-          className={`font-serif text-[0.64rem] leading-[1.1] overflow-hidden max-h-full ${
+          className={`font-serif text-[0.5rem] leading-[1.1] overflow-hidden max-h-full ${
             long ? "text-center [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]" : "whitespace-nowrap text-ellipsis"
           }`}
           style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -65,7 +65,7 @@ function Spine({ book }: { book: Book }) {
 export default function Bookcase() {
   return (
     <div
-      className="rounded-xl p-3 md:p-4"
+      className="rounded-lg p-2 md:p-2.5"
       style={{
         background: "linear-gradient(180deg, #3a2716 0%, #2a1b0f 100%)",
         boxShadow: "inset 0 0 0 1px rgba(255,220,170,0.08), 0 20px 40px -20px rgba(0,0,0,0.8)",
@@ -75,20 +75,20 @@ export default function Bookcase() {
         const books = BOOKS.filter((b) => b.shelf === s.id);
         if (books.length === 0) return null;
         return (
-          <div key={s.id} className="mb-3 last:mb-0">
+          <div key={s.id} className="mb-2 last:mb-0">
             {/* back of the compartment */}
             <div
-              className="relative rounded-sm px-3 pt-8 overflow-x-auto [scrollbar-width:thin]"
+              className="relative rounded-sm px-2 pt-6 overflow-x-auto [scrollbar-width:thin]"
               style={{
                 background:
                   "linear-gradient(180deg, #120c07 0%, #1c130b 70%, #24180d 100%)",
                 boxShadow: "inset 0 10px 18px -8px rgba(0,0,0,0.9)",
               }}
             >
-              <p className="absolute left-3 top-2.5 font-mono text-[0.6rem] tracking-[0.25em] uppercase text-[#c9a77c]/80">
+              <p className="absolute left-2 top-1.5 font-mono text-[0.55rem] tracking-[0.25em] uppercase text-[#c9a77c]/80">
                 {s.name} <span className="text-[#c9a77c]/50">· {books.length}</span>
               </p>
-              <ul className="flex items-end gap-[2px] min-w-max">
+              <ul className="flex items-end gap-px min-w-max">
                 {books.map((b) => (
                   <Spine key={b.title} book={b} />
                 ))}
@@ -96,7 +96,7 @@ export default function Bookcase() {
             </div>
             {/* the plank the books stand on */}
             <div
-              className="h-3 rounded-b-sm"
+              className="h-2 rounded-b-sm"
               style={{
                 background: "linear-gradient(180deg, #6b4a2b 0%, #4a321c 60%, #3a2716 100%)",
                 boxShadow: "0 3px 6px rgba(0,0,0,0.5)",

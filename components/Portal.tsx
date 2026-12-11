@@ -104,7 +104,7 @@ export default function Portal() {
           <div className="max-w-2xl">
             <h2 className="font-serif text-3xl md:text-5xl text-ink leading-[1.1]">
               Businesses we&rsquo;ve{" "}
-              <span className="italic text-moss-200">built for</span>.
+              <span className="italic text-forest">built for</span>.
             </h2>
             <p className="mt-4 text-ink-muted text-sm md:text-base leading-relaxed">
               Restaurants, shops, a barbershop, a wholesaler, an author — owners

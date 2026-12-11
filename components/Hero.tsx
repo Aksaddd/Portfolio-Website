@@ -11,7 +11,7 @@ export default function Hero() {
         style={{ textShadow: "0 2px 24px rgba(4,23,11,0.75)" }}
       >
         <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-ink opacity-0 animate-rise [animation-delay:500ms]">
-          Eureka <span className="italic text-moss-200">Portfolio</span>
+          Eureka <span className="italic text-forest">Portfolio</span>
         </h1>
         <div className="mx-auto mt-8 md:mt-10 max-w-xl opacity-0 animate-fade-in-slow [animation-delay:1100ms]">
           <p className="font-serif italic text-sm md:text-base text-ink/80 leading-relaxed">

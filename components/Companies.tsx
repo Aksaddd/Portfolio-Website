@@ -41,7 +41,7 @@ function LearningCard() {
     <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 flex flex-col">
       <Eyebrow>Company · 01</Eyebrow>
       <h3 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
-        Eureka <span className="italic text-moss-200">Learning</span>
+        Eureka <span className="italic text-forest">Learning</span>
       </h3>
       <p className="mt-2 text-ink-muted italic">Understanding takes time.</p>
 
@@ -132,7 +132,7 @@ function BusinessCard() {
     <article className="relative border border-moss-800/70 bg-moss-900/20 hover:bg-moss-900/40 transition-colors rounded-xl p-6 md:p-10 flex flex-col">
       <Eyebrow>Company · 02</Eyebrow>
       <h3 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
-        Eureka <span className="italic text-moss-200">Business Solutions</span>
+        Eureka <span className="italic text-forest">Business Solutions</span>
       </h3>
       <p className="mt-2 text-ink-muted italic">AI for the businesses on the block.</p>
       <p className="mt-3 font-mono text-[0.65rem] tracking-[0.25em] uppercase text-moss-300/80">
@@ -210,7 +210,7 @@ export default function Companies() {
         <div className="mb-12 max-w-3xl">
           <h2 className="font-serif text-4xl md:text-6xl text-ink leading-[1.08]">
             Two companies,{" "}
-            <span className="italic text-moss-200">one craft</span>.
+            <span className="italic text-forest">one craft</span>.
           </h2>
           <p className="mt-5 text-ink-muted text-base md:text-lg leading-relaxed">
             One teaches people to understand hard things. The other helps local

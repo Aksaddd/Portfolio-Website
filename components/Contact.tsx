@@ -24,7 +24,7 @@ export default function Contact() {
 
         <h2 className="font-serif text-4xl md:text-6xl text-ink leading-[1.1] mb-8">
           Let&rsquo;s build something with{" "}
-          <span className="italic text-moss-200">intent</span>.
+          <span className="italic text-forest">intent</span>.
         </h2>
         <p className="text-ink-muted max-w-xl text-base md:text-lg leading-relaxed mb-12">
           Local business owner curious what AI can actually do for you? Let&rsquo;s

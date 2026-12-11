@@ -49,7 +49,7 @@ export default function Team() {
 
         <div className="mb-10 max-w-2xl">
           <h2 className="font-serif text-3xl md:text-5xl text-ink leading-[1.1]">
-            Meet the <span className="italic text-moss-200">team</span>.
+            Meet the <span className="italic text-forest">team</span>.
           </h2>
           <p className="mt-4 text-ink-muted text-sm md:text-base leading-relaxed">
             The people behind Eureka Learning and Eureka Business Solutions.
